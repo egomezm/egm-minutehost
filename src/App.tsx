@@ -6,24 +6,27 @@ import { Categories } from './pages/Categories'
 import { Home } from './pages/Home'
 import { Materials } from './pages/Materials'
 import { Play } from './pages/Play'
+import { SessionProvider } from './state/SessionContext'
 import { SettingsProvider } from './state/SettingsContext'
 
 export default function App() {
   return (
     <SettingsProvider>
-      <GamesProvider>
-        <HostProvider>
-          <Routes>
-            <Route element={<Layout />}>
-              <Route index element={<Home />} />
-              <Route path="materials" element={<Materials />} />
-              <Route path="categories" element={<Categories />} />
-              <Route path="play" element={<Play />} />
-              <Route path="*" element={<Home />} />
-            </Route>
-          </Routes>
-        </HostProvider>
-      </GamesProvider>
+      <SessionProvider>
+        <GamesProvider>
+          <HostProvider>
+            <Routes>
+              <Route element={<Layout />}>
+                <Route index element={<Home />} />
+                <Route path="materials" element={<Materials />} />
+                <Route path="categories" element={<Categories />} />
+                <Route path="play" element={<Play />} />
+                <Route path="*" element={<Home />} />
+              </Route>
+            </Routes>
+          </HostProvider>
+        </GamesProvider>
+      </SessionProvider>
     </SettingsProvider>
   )
 }
