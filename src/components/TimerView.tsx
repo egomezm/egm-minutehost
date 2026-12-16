@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { CountdownPhase } from '../hooks/useCountdown'
+import { useHost } from '../host/HostContext'
 
 interface Props {
   phase: Exclude<CountdownPhase, 'idle'>
@@ -20,6 +21,7 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 
 export function TimerView(props: Props) {
   const { phase, remainingMs, durationMs, introCount } = props
+  const { line } = useHost()
   const seconds = Math.ceil(remainingMs / 1000)
   const urgent = phase === 'running' && seconds <= 10
   const finished = phase === 'finished'
@@ -96,20 +98,25 @@ export function TimerView(props: Props) {
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-center gap-4">
-        {finished ? (
-          props.finishedActions
-        ) : (
-          <button className="btn" onClick={props.onTogglePause} disabled={phase === 'intro'}>
-            {phase === 'paused' ? '▶ Resume (Space)' : '⏸ Pause (Space)'}
+      <div className="flex flex-col items-center gap-4">
+        <p aria-hidden="true" className="min-h-[2.5rem] text-3xl font-bold text-muted">
+          {line && `🎙️ ${line}`}
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-4">
+          {finished ? (
+            props.finishedActions
+          ) : (
+            <button className="btn" onClick={props.onTogglePause} disabled={phase === 'intro'}>
+              {phase === 'paused' ? '▶ Resume (Space)' : '⏸ Pause (Space)'}
+            </button>
+          )}
+          <button className="btn" onClick={props.onReset}>
+            ↺ Reset (R)
           </button>
-        )}
-        <button className="btn" onClick={props.onReset}>
-          ↺ Reset (R)
-        </button>
-        <button className="btn" onClick={props.onNext}>
-          Next Game (N) ⏭
-        </button>
+          <button className="btn" onClick={props.onNext}>
+            Next Game (N) ⏭
+          </button>
+        </div>
       </div>
     </div>
   )

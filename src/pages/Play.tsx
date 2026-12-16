@@ -134,9 +134,11 @@ function PlayArea({ games }: { games: Game[] }) {
           Round {session.round} · {teamLabel}
         </p>
         <div className="flex gap-3">
-          <button className="btn" onClick={() => dispatch({ type: 'finish' })}>
-            🏁 Finish game
-          </button>
+          {stage !== 'board' && (
+            <button className="btn" onClick={() => dispatch({ type: 'finish' })}>
+              🏁 Finish game
+            </button>
+          )}
           <button className="btn" onClick={() => setConfirmNew(true)}>
             New game
           </button>
@@ -164,7 +166,6 @@ function PlayArea({ games }: { games: Game[] }) {
       ) : current ? (
         <GameDisplay
           game={current}
-          teamLabel={teamLabel}
           onStartTimer={toggleTimer}
           onChange={() => dispatch({ type: 'selectGame', id: null })}
         />

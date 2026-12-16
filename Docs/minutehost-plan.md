@@ -181,7 +181,7 @@ No network calls except the local JSON. No accounts or tracking. Team names rend
 | T-09 | Countdown hook and timer view (ring, intro, urgency, buzzer, tick) | T-04 | Done |
 | T-10 | Play page: selection (random/list/category), game display, flow | T-02, T-08, T-09 | Done |
 | T-11 | Scoring, leaderboard, winner screen, confetti | T-10 | Done |
-| T-12 | Accessibility, 1080p/4K polish, E2E full-flow test | T-11 | Todo |
+| T-12 | Accessibility, 1080p/4K polish, E2E full-flow test | T-11 | Done |
 | T-13 | README, release notes, Akkeris preview deploy | T-12 | Todo |
 
 No PRs for this personal project. Each task is a small commit directly on `main` (message prefixed `T-xx:`), with tests, lint and type check passing before the commit. Production deploy still needs Gate 3.

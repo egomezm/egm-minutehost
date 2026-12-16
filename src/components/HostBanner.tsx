@@ -6,7 +6,11 @@ export function HostBanner() {
     <div
       role="status"
       aria-live="polite"
-      className="min-h-[3.5rem] border-t-2 border-border bg-surface px-8 py-2 text-center text-3xl font-bold"
+      className={
+        line
+          ? 'border-t-2 border-border bg-surface px-8 py-1 text-center text-2xl font-bold'
+          : 'sr-only'
+      }
     >
       {line && (
         <>

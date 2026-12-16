@@ -30,8 +30,8 @@ export function Layout() {
 
   return (
     <div className="flex h-dvh flex-col">
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-border px-8 py-3">
-        <span className="font-display text-2xl font-black text-accent">
+      <header className="flex items-center justify-between gap-4 border-b-2 border-border px-6 py-2">
+        <span className="font-display text-xl font-black whitespace-nowrap text-accent">
           Minute to Win It – Host
         </span>
         <nav aria-label="Main" className="flex gap-2">
@@ -41,7 +41,7 @@ export function Layout() {
               to={l.to}
               end={l.to === '/'}
               className={({ isActive }) =>
-                `rounded-lg px-4 py-1 text-xl font-bold underline-offset-8 hover:underline ${
+                `rounded-lg px-3 py-0.5 text-lg font-bold underline-offset-8 hover:underline ${
                   isActive ? 'bg-accent text-on-accent' : ''
                 }`
               }
@@ -50,25 +50,25 @@ export function Layout() {
             </NavLink>
           ))}
         </nav>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <ThemeSwitcher />
           <button
-            className="btn"
+            className="btn btn-sm"
             onClick={toggleMute}
             aria-pressed={!settings.soundOn}
             title="Mute (M)"
           >
             {settings.soundOn ? '🔊 Sound on' : '🔇 Muted'}
           </button>
-          <button className="btn" onClick={toggleFullscreen} title="Fullscreen (F)">
+          <button className="btn btn-sm" onClick={toggleFullscreen} title="Fullscreen (F)">
             ⛶ Fullscreen
           </button>
-          <button className="btn" onClick={() => setSettingsOpen(true)}>
+          <button className="btn btn-sm" onClick={() => setSettingsOpen(true)}>
             ⚙ Settings
           </button>
         </div>
       </header>
-      <main className="flex min-h-0 flex-1 flex-col overflow-y-auto px-8 py-6">
+      <main className="flex min-h-0 flex-1 flex-col overflow-y-auto px-8 py-4">
         <Outlet />
       </main>
       <HostBanner />
