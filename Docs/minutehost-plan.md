@@ -3,7 +3,7 @@
 ## Summary
 - **Title**: Minute to Win It – Host (egm-minutehost)
 - **Owner**: Eduardo Gomez (personal EGM project)
-- **Status**: Draft (awaiting Gate 1 approval)
+- **Status**: Draft v2 (awaiting Gate 1 approval)
 - **Versioning**: Major.Minor.Patch, shown in a small footer. Starts at 0.1.0.
 - **DB table prefix** (if ever needed): `minutehost_`
 
@@ -14,6 +14,10 @@
 ## Scope
 ### In scope
 - Static, client-side web app (no backend). State persists in browser storage.
+- Routes: `/` Home, `/materials`, `/categories`, `/play`.
+- All challenges load from `/m2w-games.json` (100 games, 17 categories, 3 difficulties; fields: id, title, category[], materials[], description, instructions[], difficulty).
+- Two or more teams (or individual players) with a toggle: **turns one at a time** or **all teams play simultaneously**.
+- Switchable visual themes (default: modern game show) and interaction sounds.
 - Full-screen, TV-first UI: large type, high contrast, readable from 3+ meters.
 - Acts as the on-screen game host: introduces players and challenges, runs the countdown, announces results.
 - Keyboard and remote-friendly control, so the host can drive it without a mouse.
@@ -24,6 +28,15 @@
 - Video or camera scoring.
 
 ## Requirements
+
+### US-00: Pages and navigation
+- **Story**: As a host, I want Home, Materials, Categories and Play pages so I can prepare and run the party.
+- **Priority**: Must
+- **Acceptance criteria**:
+  - Home: giant "Minute to Win It" title, short description, large "Start Playing" button, links to Materials, Categories, Play.
+  - Materials: card grid of all unique materials across all games, searchable. Free-text entries (e.g. "1 cookie (Oreo works best)") are normalized so near-duplicates merge, and each card shows which games use it.
+  - Categories: all categories shown. Clicking one opens Play filtered to that category.
+  - Play: pick a random game or choose from a list (filtered by category when coming from Categories).
 
 ### US-01: Full-screen TV display
 - **Story**: As a host, I want a full-screen, big-type layout so guests can read it from across the room.
@@ -50,9 +63,11 @@
 - **Story**: As a host, I want a big, dramatic 60-second countdown so rounds are timed fairly.
 - **Priority**: Must
 - **Acceptance criteria**:
-  - When I press Space, then a 3-2-1 intro runs, then the 60s countdown starts.
-  - Space pauses or resumes. Visual urgency changes in the last 10 seconds.
-  - At 0 the app shows "Time's up!" with a sound cue.
+  - Game view shows a very large title, description, materials and step-by-step instructions, plus a big "Start Timer" button.
+  - When I press Start (or Space), a 3-2-1 intro runs, then a full-screen 60s countdown with giant numbers and a progress ring/bar.
+  - Optional soft ticking (toggle). Space pauses or resumes. Visual urgency in the last 10 seconds.
+  - At 0 a loud buzzer plays and "TIME'S UP!" shows in huge text.
+  - "Reset" and "Next Game" buttons are available.
 
 ### US-05: Scoring and results
 - **Story**: As a host, I want to record win/fail or a score per round so a leaderboard decides the winner.
@@ -65,8 +80,14 @@
 - **Story**: As a host, I want the app to speak and react like a game host so the party feels lively.
 - **Priority**: Should
 - **Acceptance criteria**:
-  - Host lines (intro, cheers, fail jokes) display on screen and can be read aloud via the browser Speech Synthesis API (toggleable).
-  - Sound effects and confetti on wins, with a mute control.
+  - Speech synthesis is a core feature but lightweight: it uses the browser Speech Synthesis API (no downloads, no libraries). It announces the game title, "3-2-1 Go!", the last 10 seconds and time's up. Toggle on/off, with voice and volume choice. Falls back to on-screen text if unsupported.
+  - Host lines also display on screen. Confetti on wins.
+  - Interaction sounds (button clicks, navigation, start, win) are generated with the Web Audio API (no audio files), with a master mute.
+
+### US-08: Themes
+- **Story**: As a host, I want to switch visual themes to fit the party.
+- **Priority**: Should
+- **Acceptance criteria**: At least 3 themes (e.g. Game Show Neon (default), Classic Arcade, High-Contrast Light). The choice persists. All pass AA contrast.
 
 ### US-07: Resume and reset
 - **Story**: As a host, I want to resume after an accidental reload or start a fresh game.
@@ -87,8 +108,7 @@
 React + TypeScript, Vite static build, npm, ESLint + Prettier, Vitest, Playwright. Static hosting on Akkeris (preview), with production only after Gate 3.
 
 ## Assumptions and Open Questions
-1. Your description was brief, so features above are my proposal. What did you want to add or drop?
-2. Is the host mostly a visual screen, or should voice (speech synthesis) be a core feature?
-3. Players take turns one at a time, or all compete at once on separate setups?
-4. Do you have a Jira ticket for this (the standards ask once; I'll proceed without one)?
-5. Any visual style preference (e.g. game-show neon, minimal)?
+- Decided: no Jira ticket (personal learning project). Speech is core but light. Turn mode is a toggle. Style is modern game show with switchable themes and sounds.
+- Stack: your prompt asks for React + Vite + Tailwind CSS. This matches the standards defaults (styling is blank there), so Tailwind is used.
+- Open: team count limits (proposal 2–8 teams). Scoring remains manual pass/fail per team per round.
+- Open: is the buzzer and sound generated in code (proposal) or do you want to supply audio files?
