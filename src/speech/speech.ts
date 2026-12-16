@@ -21,6 +21,12 @@ function setStatus(last: string) {
   listeners.forEach((l) => l())
 }
 
+// Chrome fills its voice list lazily; asking early means it is ready by the first speak().
+if (isSpeechSupported()) {
+  getVoices()
+  window.speechSynthesis.addEventListener('voiceschanged', () => setStatus(status.last))
+}
+
 export const getSpeechStatus = (): SpeechStatus => status
 
 export function subscribeSpeechStatus(listener: () => void): () => void {
