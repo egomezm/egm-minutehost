@@ -1,0 +1,7 @@
+dist
+node_modules
+public/m2w-games.json
+package-lock.json
+playwright-report
+test-results
+Docs

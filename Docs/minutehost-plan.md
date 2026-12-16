@@ -170,7 +170,7 @@ No network calls except the local JSON. No accounts or tracking. Team names rend
 
 | ID | Title | Depends On | Status |
 |---|---|---|---|
-| T-01 | Scaffold Vite + React + TS + Tailwind, ESLint/Prettier, Vitest, Playwright, version footer | – | Todo |
+| T-01 | Scaffold Vite + React + TS + Tailwind, ESLint/Prettier, Vitest, Playwright, version footer | – | Done |
 | T-02 | Data types, loader, materials normalizer + tests | T-01 | Todo |
 | T-03 | Theme system (3 themes) and layout shell with nav | T-01 | Todo |
 | T-04 | Audio synth, speech wrapper, settings panel | T-03 | Todo |

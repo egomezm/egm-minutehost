@@ -1,0 +1,1297 @@
+[
+  {
+    "id": "1",
+    "title": "Cookie Face",
+    "category": ["Classic", "Easy", "Solo", "Face"],
+    "materials": ["1 cookie (Oreo works best)"],
+    "description": "Move a cookie from your forehead to your mouth using only facial muscles.",
+    "instructions": [
+      "Place the cookie flat on your forehead.",
+      "Using only facial muscles (no hands!), slowly work the cookie down your face.",
+      "Get the cookie into your mouth before time runs out.",
+      "If it falls, pick it up and restart."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "2",
+    "title": "Stack Attack",
+    "category": ["Classic", "Medium", "Solo", "Stacking"],
+    "materials": ["15–36 plastic cups"],
+    "description": "Build a cup pyramid and then collapse it back into a single stack.",
+    "instructions": [
+      "Stack the cups into a pyramid (example: 5-4-3-2-1).",
+      "Once complete, unstack them back into one single tower.",
+      "Both the build and the collapse must finish within 60 seconds."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "3",
+    "title": "Defying Gravity",
+    "category": ["Classic", "Easy", "Solo", "Balloon"],
+    "materials": ["3 balloons"],
+    "description": "Keep three balloons in the air at the same time for the full minute.",
+    "instructions": [
+      "Blow up three balloons.",
+      "Keep all three off the ground using only your hands and body.",
+      "If any balloon touches the floor, the round ends."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "4",
+    "title": "Nose Dive",
+    "category": ["Classic", "Medium", "Solo", "Precision"],
+    "materials": ["Cotton balls or tissues", "Vaseline or lip balm (optional)", "Empty bowl"],
+    "description": "Transfer cotton balls from a table into a bowl using only your nose.",
+    "instructions": [
+      "Dab a tiny bit of Vaseline or lip balm on your nose (optional but helps).",
+      "Press your nose onto a cotton ball to pick it up.",
+      "Drop it into the bowl without using your hands.",
+      "Transfer as many as possible in 60 seconds."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "5",
+    "title": "Penny Stack",
+    "category": ["Classic", "Medium", "Solo", "Precision"],
+    "materials": ["30–50 coins"],
+    "description": "Build the tallest single stack of coins using only one hand.",
+    "instructions": [
+      "Use only one hand the entire time.",
+      "Stack coins one on top of the other as high as possible.",
+      "The tower must still be standing when the buzzer sounds."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "6",
+    "title": "This Blows",
+    "category": ["Classic", "Easy", "Solo", "Blowing"],
+    "materials": ["1 balloon", "10–15 plastic cups"],
+    "description": "Use the air from a balloon to knock over a row of cups.",
+    "instructions": [
+      "Line up 10–15 cups in a row or cluster.",
+      "Blow up a balloon and pinch the neck.",
+      "Release the air to knock the cups over.",
+      "Repeat until all cups are down or time runs out."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "7",
+    "title": "Movin' On Up",
+    "category": ["Classic", "Medium", "Solo", "Stacking"],
+    "materials": ["10–15 plastic cups", "1 ping pong ball or small ball"],
+    "description": "Move a ball from the bottom cup to the top by restacking cups.",
+    "instructions": [
+      "Place the ball in the bottom cup of a stacked tower.",
+      "Move cups one by one so the ball rises to the top cup.",
+      "Complete the move without the ball falling out."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "8",
+    "title": "Yank Me",
+    "category": ["Classic", "Easy", "Solo", "Speed"],
+    "materials": ["1 roll of toilet paper or paper towels"],
+    "description": "Unroll an entire roll of toilet paper as fast as possible.",
+    "instructions": [
+      "Hold the roll in one hand.",
+      "Yank and pull the paper with the other hand.",
+      "Completely empty the roll before time runs out."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "9",
+    "title": "Stick the Landing",
+    "category": ["Medium", "Solo", "Precision"],
+    "materials": ["Pencils or pens", "1 empty bottle or cup"],
+    "description": "Drop pencils from standing height into a bottle.",
+    "instructions": [
+      "Stand upright holding a pencil above the bottle.",
+      "Drop the pencil trying to land it inside the bottle.",
+      "Get as many as possible to stick the landing in 60 seconds."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "10",
+    "title": "Junk in the Trunk",
+    "category": ["Classic", "Hard", "Solo", "Physical"],
+    "materials": ["Empty tissue box", "Belt or string", "8–12 ping pong balls or crumpled paper"],
+    "description": "Shake all the balls out of a tissue box strapped to your waist.",
+    "instructions": [
+      "Strap the empty tissue box to your waist (opening facing out).",
+      "Fill it with balls or paper balls.",
+      "Shake, jump, and wiggle to empty the box without using hands."
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "id": "11",
+    "title": "Balloon Keep Up",
+    "category": ["Easy", "Solo", "Balloon"],
+    "materials": ["1–2 balloons"],
+    "description": "Keep a balloon in the air for the full 60 seconds.",
+    "instructions": [
+      "Hit the balloon upward using hands, head, or body.",
+      "Do not catch or hold the balloon.",
+      "Keep it off the ground the entire minute."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "12",
+    "title": "Cotton Ball Transfer",
+    "category": ["Easy", "Solo", "Precision"],
+    "materials": ["Cotton balls", "2 bowls or plates", "1 spoon"],
+    "description": "Move cotton balls from one bowl to another using a spoon in your mouth.",
+    "instructions": [
+      "Hold the spoon in your mouth only.",
+      "Scoop cotton balls one at a time.",
+      "Transfer as many as possible without using hands."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "13",
+    "title": "Card Tower",
+    "category": ["Medium", "Solo", "Stacking"],
+    "materials": ["1 deck of playing cards or index cards"],
+    "description": "Build the tallest freestanding card tower possible.",
+    "instructions": [
+      "Use only the cards provided.",
+      "Build a tower that stands on its own.",
+      "The tower must still be standing when time ends."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "14",
+    "title": "Paper Clip Chain",
+    "category": ["Easy", "Solo", "Speed"],
+    "materials": ["Box of paper clips"],
+    "description": "Link as many paper clips as possible into one long chain.",
+    "instructions": [
+      "Connect paper clips end to end.",
+      "Create the longest single chain you can.",
+      "Count the links at the end of 60 seconds."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "15",
+    "title": "Sticky Note Face",
+    "category": ["Easy", "Solo", "Face"],
+    "materials": ["Pad of sticky notes"],
+    "description": "Stick as many sticky notes as possible onto your face.",
+    "instructions": [
+      "Peel sticky notes one by one.",
+      "Stick them anywhere on your face (forehead, cheeks, chin).",
+      "Hands may only touch the notes, not help hold them in place."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "16",
+    "title": "Cup Flip",
+    "category": ["Medium", "Solo", "Precision"],
+    "materials": ["1 plastic cup"],
+    "description": "Flip a cup from upside-down to right-side-up using only the edge of a table.",
+    "instructions": [
+      "Place the cup upside-down on the edge of a table.",
+      "Flick or flip it so it lands right-side-up.",
+      "Successful flips count. Repeat as many times as possible."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "17",
+    "title": "Shoe Kick",
+    "category": ["Easy", "Solo", "Physical"],
+    "materials": ["1 shoe (loose fitting)"],
+    "description": "Kick your shoe off and try to land it in a target zone.",
+    "instructions": [
+      "Stand behind a line wearing a loose shoe.",
+      "Kick the shoe upward and forward.",
+      "Try to land it inside a designated circle or on a chair."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "18",
+    "title": "Alphabet Race",
+    "category": ["Easy", "Solo", "No Materials", "Mental"],
+    "materials": [],
+    "description": "Say the alphabet backward as fast and accurately as possible.",
+    "instructions": [
+      "Start from Z and go to A.",
+      "No mistakes allowed for a clean run.",
+      "Complete the full alphabet backward within 60 seconds."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "19",
+    "title": "Coin Flip Catch",
+    "category": ["Medium", "Solo", "Precision"],
+    "materials": ["1 coin"],
+    "description": "Flip a coin off your elbow and catch it in the same hand.",
+    "instructions": [
+      "Balance the coin on your elbow with arm bent.",
+      "Drop your elbow and try to catch the coin in your hand.",
+      "Count successful catches in 60 seconds."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "20",
+    "title": "Tissue Pull",
+    "category": ["Easy", "Solo", "Speed"],
+    "materials": ["1 box of tissues"],
+    "description": "Pull every tissue out of the box one by one.",
+    "instructions": [
+      "Pull tissues out one at a time.",
+      "Empty the entire box before the buzzer.",
+      "No ripping the tissues in half to speed up."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "21",
+    "title": "Balloon Between Knees",
+    "category": ["Easy", "Solo", "Physical"],
+    "materials": ["1 balloon"],
+    "description": "Walk or race while holding a balloon between your knees.",
+    "instructions": [
+      "Place an inflated balloon between your knees.",
+      "Walk or shuffle a set distance without dropping it.",
+      "Dropping the balloon means restart from the beginning."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "22",
+    "title": "Straw Wrapper Worm",
+    "category": ["Easy", "Solo", "Precision"],
+    "materials": ["Drinking straws with paper wrappers"],
+    "description": "Make a straw wrapper crawl like a worm by dripping water on it.",
+    "instructions": [
+      "Remove the paper wrapper from a straw and compress it.",
+      "Place it on a flat surface.",
+      "Drip water on it so it expands and 'crawls'.",
+      "Get it to move a set distance."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "23",
+    "title": "Pencil Flip",
+    "category": ["Medium", "Solo", "Precision"],
+    "materials": ["1 pencil or pen"],
+    "description": "Flip a pencil 360 degrees in the air and catch it.",
+    "instructions": [
+      "Hold the pencil horizontally.",
+      "Flip it so it completes a full rotation.",
+      "Catch it cleanly. Count successful flips."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "24",
+    "title": "Sock Sorting",
+    "category": ["Easy", "Solo", "Speed"],
+    "materials": ["Pile of mixed socks"],
+    "description": "Pair as many socks as possible in 60 seconds.",
+    "instructions": [
+      "Dump a mixed pile of socks on the floor or table.",
+      "Match pairs as fast as you can.",
+      "Only complete pairs count."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "25",
+    "title": "One-Hand Card Deal",
+    "category": ["Medium", "Solo", "Precision"],
+    "materials": ["1 deck of cards"],
+    "description": "Deal an entire deck of cards into two piles using only one hand.",
+    "instructions": [
+      "Hold the deck in one hand.",
+      "Deal alternating cards into two piles.",
+      "Finish the entire deck without dropping cards."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "26",
+    "title": "Marshmallow Mouth",
+    "category": ["Easy", "Solo", "Food"],
+    "materials": ["Large marshmallows or similar soft candy"],
+    "description": "Fit as many marshmallows as possible into your mouth at once.",
+    "instructions": [
+      "Stuff marshmallows into your mouth one by one.",
+      "Do not swallow or chew.",
+      "Say a phrase clearly at the end to prove they are all in."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "27",
+    "title": "Rubber Band Stretch",
+    "category": ["Medium", "Solo", "Precision"],
+    "materials": ["Rubber bands", "1 empty can or bottle"],
+    "description": "Shoot rubber bands onto a target from a distance.",
+    "instructions": [
+      "Stand behind a line.",
+      "Launch rubber bands toward a bottle or can.",
+      "Get as many as possible to land on or around the target."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "28",
+    "title": "Cup Pyramid Race",
+    "category": ["Medium", "Solo", "Stacking"],
+    "materials": ["10 plastic cups"],
+    "description": "Build a 4-3-2-1 pyramid as fast as possible.",
+    "instructions": [
+      "Start with a stack of 10 cups.",
+      "Form a pyramid: 4 on bottom, then 3, 2, and 1 on top.",
+      "The pyramid must stand when time ends."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "29",
+    "title": "Nose Balloon Balance",
+    "category": ["Hard", "Solo", "Balance"],
+    "materials": ["1 balloon"],
+    "description": "Balance a balloon on your nose for as long as possible.",
+    "instructions": [
+      "Place an inflated balloon on the tip of your nose.",
+      "Keep it balanced without using hands.",
+      "Stay still or move carefully to keep it from falling."
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "id": "30",
+    "title": "Paper Airplane Accuracy",
+    "category": ["Easy", "Solo", "Precision"],
+    "materials": ["Sheets of paper"],
+    "description": "Throw paper airplanes into a target (box, basket, or circle).",
+    "instructions": [
+      "Fold simple paper airplanes.",
+      "Throw them toward a designated target.",
+      "Count how many land inside the target."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "31",
+    "title": "Chopstick Challenge",
+    "category": ["Medium", "Solo", "Precision"],
+    "materials": ["1 pair of chopsticks or two pencils", "Small items (marshmallows, cotton balls, candy)"],
+    "description": "Transfer small items from one plate to another using only chopsticks.",
+    "instructions": [
+      "Use only the chopsticks (no fingers).",
+      "Move items one at a time.",
+      "Transfer as many as possible in 60 seconds."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "32",
+    "title": "Blind Sock Pull",
+    "category": ["Easy", "Solo", "Physical"],
+    "materials": ["Several pairs of socks", "Blindfold (optional)"],
+    "description": "Put on as many pairs of socks as possible while blindfolded or with eyes closed.",
+    "instructions": [
+      "Close your eyes or wear a blindfold.",
+      "Pull socks onto your feet as fast as possible.",
+      "Both feet must have matching or any socks by the end."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "33",
+    "title": "Coin Spin",
+    "category": ["Medium", "Solo", "Precision"],
+    "materials": ["1 coin"],
+    "description": "Spin a coin and keep it spinning as long as possible, or spin multiple times.",
+    "instructions": [
+      "Spin the coin on a flat surface.",
+      "Either keep one spin going or complete as many successful spins as possible.",
+      "A spin counts if it lasts at least 3 seconds."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "34",
+    "title": "Newspaper Punch",
+    "category": ["Easy", "Solo", "Physical"],
+    "materials": ["1 sheet of newspaper"],
+    "description": "Punch through a sheet of newspaper held taut by another person or between two chairs.",
+    "instructions": [
+      "Hold a single sheet of newspaper tightly.",
+      "Punch through it with one fist.",
+      "Do it cleanly in as few attempts as possible (or most successful punches)."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "35",
+    "title": "Bottle Flip",
+    "category": ["Medium", "Solo", "Precision"],
+    "materials": ["1 plastic water bottle (partially filled)"],
+    "description": "Flip a water bottle so it lands upright.",
+    "instructions": [
+      "Hold the bottle by the neck.",
+      "Flip it in the air so it rotates and lands standing up.",
+      "Count successful landings."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "36",
+    "title": "Face the Cookie (No Hands Restart)",
+    "category": ["Classic", "Medium", "Solo", "Face"],
+    "materials": ["1 cookie"],
+    "description": "Same as Cookie Face, but if it falls you must restart completely.",
+    "instructions": [
+      "Place cookie on forehead.",
+      "Move it to mouth using only face muscles.",
+      "If it falls at any point, place it back on the forehead and start over."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "37",
+    "title": "Cup Stack Speed",
+    "category": ["Easy", "Solo", "Stacking"],
+    "materials": ["12 plastic cups"],
+    "description": "Stack and unstack cups in a simple up-and-down cycle as many times as possible.",
+    "instructions": [
+      "Stack 12 cups into a single tower, then unstack them flat.",
+      "Repeat the full cycle as many times as you can.",
+      "Each complete stack + unstack counts as one point."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "38",
+    "title": "Ping Pong Bounce",
+    "category": ["Medium", "Solo", "Precision"],
+    "materials": ["1 ping pong ball or small ball", "1 cup"],
+    "description": "Bounce a ball once on the table and land it in a cup.",
+    "instructions": [
+      "Bounce the ball on the table once.",
+      "Have it land inside the cup.",
+      "Count successful shots."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "39",
+    "title": "Toilet Paper Mummy",
+    "category": ["Easy", "Team", "Physical"],
+    "materials": ["1–2 rolls of toilet paper"],
+    "description": "Wrap a teammate completely in toilet paper like a mummy.",
+    "instructions": [
+      "One player stands still as the mummy.",
+      "Teammates wrap them from shoulders to ankles as fast as possible.",
+      "Cover as much of the body as you can before time ends."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "40",
+    "title": "Shoe Balance Walk",
+    "category": ["Medium", "Solo", "Balance"],
+    "materials": ["1 shoe"],
+    "description": "Walk a distance balancing a shoe on your head.",
+    "instructions": [
+      "Place a shoe on top of your head.",
+      "Walk a set path without letting it fall.",
+      "If it falls, return to the start."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "41",
+    "title": "Name Storm",
+    "category": ["Easy", "Solo", "No Materials", "Mental"],
+    "materials": [],
+    "description": "Name as many items as possible in a given category.",
+    "instructions": [
+      "Host announces a category (animals, foods, movies, colors, etc.).",
+      "Player lists as many items as they can.",
+      "No repeats. Highest unique count wins."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "42",
+    "title": "Rubber Band Chain",
+    "category": ["Easy", "Solo", "Speed"],
+    "materials": ["Rubber bands"],
+    "description": "Link rubber bands into the longest chain possible.",
+    "instructions": [
+      "Loop rubber bands together end to end.",
+      "Create one continuous chain.",
+      "Longest chain at the buzzer wins."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "43",
+    "title": "Cup Blow Race",
+    "category": ["Easy", "Solo", "Blowing"],
+    "materials": ["1 plastic cup"],
+    "description": "Blow a cup across a table or floor to a finish line.",
+    "instructions": [
+      "Place the cup on its side at the start line.",
+      "Blow it across the surface to the finish line.",
+      "Fastest clean run wins (or most distance in 60 seconds)."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "44",
+    "title": "Pencil Balance",
+    "category": ["Medium", "Solo", "Balance"],
+    "materials": ["1 pencil or pen"],
+    "description": "Balance a pencil on your finger for the full minute.",
+    "instructions": [
+      "Balance the pencil vertically or horizontally on one finger.",
+      "Keep it from falling for as long as possible.",
+      "If it falls, pick it up and continue (time still runs)."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "45",
+    "title": "Card House Base",
+    "category": ["Hard", "Solo", "Stacking"],
+    "materials": ["Playing cards or index cards"],
+    "description": "Build a stable two-level card structure.",
+    "instructions": [
+      "Create a base with cards leaning against each other.",
+      "Add a second level on top.",
+      "The structure must stand when time ends."
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "id": "46",
+    "title": "Mouth Ball Carry",
+    "category": ["Easy", "Solo", "Physical"],
+    "materials": ["1 ping pong ball or small lightweight ball"],
+    "description": "Carry a ball across a room using only your mouth.",
+    "instructions": [
+      "Place the ball in your mouth (or hold it with lips).",
+      "Walk a set distance without dropping it.",
+      "No hands allowed."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "47",
+    "title": "Sticky Note Peel",
+    "category": ["Easy", "Solo", "Speed"],
+    "materials": ["Pad of sticky notes"],
+    "description": "Peel and stick sticky notes onto a wall or target as fast as possible.",
+    "instructions": [
+      "Peel notes one by one.",
+      "Stick them onto a designated wall or board.",
+      "Most notes stuck wins."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "48",
+    "title": "Coin Nose Balance",
+    "category": ["Hard", "Solo", "Balance"],
+    "materials": ["1 coin"],
+    "description": "Balance a coin on your nose for as long as possible.",
+    "instructions": [
+      "Tilt your head back slightly.",
+      "Balance the coin on the bridge or tip of your nose.",
+      "Keep it there without using hands."
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "id": "49",
+    "title": "Paper Ball Toss",
+    "category": ["Easy", "Solo", "Precision"],
+    "materials": ["Scrap paper", "1 basket, bowl, or box"],
+    "description": "Crumple paper into balls and toss them into a target.",
+    "instructions": [
+      "Crumple paper into small balls.",
+      "Toss them into a basket or box from a set distance.",
+      "Count successful landings."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "50",
+    "title": "One Minute Plank Challenge",
+    "category": ["Medium", "Solo", "Physical", "No Materials"],
+    "materials": [],
+    "description": "Hold a proper plank position for the full 60 seconds.",
+    "instructions": [
+      "Get into plank position (forearms or hands).",
+      "Keep your body straight and core engaged.",
+      "Hold until the buzzer. No dropping knees."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "51",
+    "title": "Cup Stack Relay (Solo Version)",
+    "category": ["Medium", "Solo", "Stacking"],
+    "materials": ["20 plastic cups"],
+    "description": "Build two separate small pyramids as fast as possible.",
+    "instructions": [
+      "Build one 3-2-1 pyramid, then another.",
+      "Both must be standing at the end.",
+      "Speed and stability both matter."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "52",
+    "title": "Balloon Pop Sit",
+    "category": ["Easy", "Solo", "Physical"],
+    "materials": ["1 balloon"],
+    "description": "Sit on a balloon and pop it without using hands.",
+    "instructions": [
+      "Place an inflated balloon on a chair or the floor.",
+      "Sit down firmly to pop it.",
+      "First successful pop wins (or most balloons in time)."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "53",
+    "title": "Straw Javelin",
+    "category": ["Easy", "Solo", "Precision"],
+    "materials": ["Drinking straws", "Target (cup or circle on floor)"],
+    "description": "Throw straws like javelins into a target.",
+    "instructions": [
+      "Stand behind a line.",
+      "Throw straws toward a cup or marked circle.",
+      "Count how many land inside."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "54",
+    "title": "Book Balance Walk",
+    "category": ["Medium", "Solo", "Balance"],
+    "materials": ["1 book"],
+    "description": "Walk a path with a book balanced on your head.",
+    "instructions": [
+      "Place a book flat on your head.",
+      "Walk a designated route without holding it.",
+      "If it falls, restart from the beginning."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "55",
+    "title": "Fastest Fold",
+    "category": ["Easy", "Solo", "Speed"],
+    "materials": ["Sheets of paper"],
+    "description": "Fold paper airplanes (or simple paper fans) as fast as possible.",
+    "instructions": [
+      "Fold as many paper airplanes as you can.",
+      "Each must be capable of flying a short distance.",
+      "Highest number of completed planes wins."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "56",
+    "title": "Elbow Coin Catch",
+    "category": ["Hard", "Solo", "Precision"],
+    "materials": ["1–3 coins"],
+    "description": "Balance coins on your elbow and catch them by dropping your arm.",
+    "instructions": [
+      "Bend your arm and balance coins on the flat of your elbow.",
+      "Drop your arm quickly and catch the coins in your hand.",
+      "Most coins caught in one motion wins."
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "id": "57",
+    "title": "Plastic Bag Inflation",
+    "category": ["Easy", "Solo", "Blowing"],
+    "materials": ["1 plastic shopping bag"],
+    "description": "Inflate a plastic bag using only your breath as fast as possible.",
+    "instructions": [
+      "Hold the bag opening to your mouth.",
+      "Blow until the bag is fully inflated.",
+      "Tie or hold it closed. Fastest full inflation wins."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "58",
+    "title": "Cup Cascade",
+    "category": ["Medium", "Solo", "Stacking"],
+    "materials": ["15–20 plastic cups"],
+    "description": "Build a long cascading row of cups that falls in sequence when the first is tipped.",
+    "instructions": [
+      "Set cups in a line or zigzag so tipping one knocks the next.",
+      "Create the longest working cascade possible.",
+      "Demonstrate it works before time ends."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "59",
+    "title": "Sock Puppet Race",
+    "category": ["Easy", "Solo", "Speed"],
+    "materials": ["2 socks"],
+    "description": "Put socks on your hands and complete a simple task (pick up items, stack cups, etc.).",
+    "instructions": [
+      "Wear socks on both hands like mittens.",
+      "Complete a simple stacking or sorting task.",
+      "No removing the socks."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "60",
+    "title": "Quiet as a Mouse",
+    "category": ["Easy", "Solo", "No Materials", "Mental"],
+    "materials": [],
+    "description": "Stay completely silent and still for the full 60 seconds while others try to make you laugh.",
+    "instructions": [
+      "Player must remain silent and mostly still.",
+      "Others may tell jokes or make faces (no touching).",
+      "First to laugh or speak loses. Surviving the minute wins."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "61",
+    "title": "Double Balloon Keep Up",
+    "category": ["Medium", "Solo", "Balloon"],
+    "materials": ["2 balloons"],
+    "description": "Keep two balloons in the air at the same time.",
+    "instructions": [
+      "Hit both balloons continuously.",
+      "Neither may touch the ground.",
+      "Survive the full 60 seconds."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "62",
+    "title": "Coin Slide",
+    "category": ["Medium", "Solo", "Precision"],
+    "materials": ["Coins", "1 table"],
+    "description": "Slide coins across a table trying to land them near a target or off the edge cleanly.",
+    "instructions": [
+      "Slide coins one at a time toward a target zone.",
+      "Closest to the target or most coins in the zone wins."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "63",
+    "title": "Paper Plate Spin",
+    "category": ["Hard", "Solo", "Balance"],
+    "materials": ["1 paper plate"],
+    "description": "Spin a paper plate on your finger like a basketball.",
+    "instructions": [
+      "Spin the plate on one finger.",
+      "Keep it spinning as long as possible.",
+      "Time stops when it falls."
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "id": "64",
+    "title": "Fastest Shoelace Tie",
+    "category": ["Easy", "Solo", "Speed"],
+    "materials": ["1 shoe with laces"],
+    "description": "Untie and retie a shoelace as many times as possible.",
+    "instructions": [
+      "Start with a tied shoe.",
+      "Untie it completely, then retie a proper bow.",
+      "Count complete untie + retie cycles."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "65",
+    "title": "Marshmallow Tower",
+    "category": ["Medium", "Solo", "Stacking", "Food"],
+    "materials": ["Marshmallows", "Dry spaghetti or toothpicks (optional)"],
+    "description": "Build the tallest tower using only marshmallows (and optional spaghetti).",
+    "instructions": [
+      "Stack marshmallows as high as possible.",
+      "Optional: use dry spaghetti as connectors.",
+      "Tower must stand for 3 seconds after the buzzer."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "66",
+    "title": "Blindfolded Cup Stack",
+    "category": ["Hard", "Solo", "Stacking"],
+    "materials": ["10 plastic cups", "Blindfold"],
+    "description": "Stack cups into a pyramid while blindfolded.",
+    "instructions": [
+      "Put on a blindfold.",
+      "Attempt to build a small pyramid by feel only.",
+      "Highest stable structure wins."
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "id": "67",
+    "title": "Tongue Twister Rush",
+    "category": ["Easy", "Solo", "No Materials", "Mental"],
+    "materials": [],
+    "description": "Repeat a tongue twister as many times as possible clearly.",
+    "instructions": [
+      "Host gives a tongue twister (e.g. 'Red leather, yellow leather').",
+      "Player repeats it clearly as many times as possible.",
+      "Only clear, correct repetitions count."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "68",
+    "title": "Balloon Under Chin",
+    "category": ["Medium", "Solo", "Physical"],
+    "materials": ["1 balloon"],
+    "description": "Hold a balloon under your chin and complete a walking challenge.",
+    "instructions": [
+      "Trap an inflated balloon under your chin.",
+      "Walk a set distance without using hands to hold it.",
+      "If it falls, restart."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "69",
+    "title": "Index Card Flick",
+    "category": ["Easy", "Solo", "Precision"],
+    "materials": ["Index cards or playing cards"],
+    "description": "Flick cards into a target cup or box.",
+    "instructions": [
+      "Hold cards and flick them toward a target.",
+      "Count how many land inside."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "70",
+    "title": "One-Handed Sock Put-On",
+    "category": ["Medium", "Solo", "Physical"],
+    "materials": ["1 pair of socks"],
+    "description": "Put on both socks using only one hand.",
+    "instructions": [
+      "Use only one hand the entire time.",
+      "Put both socks on your feet completely.",
+      "No help from the other hand or teeth."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "71",
+    "title": "Cup and Ball Speed Stack",
+    "category": ["Medium", "Solo", "Stacking"],
+    "materials": ["6–10 cups", "1 small ball"],
+    "description": "Stack cups around a ball and then unstack them without the ball escaping.",
+    "instructions": [
+      "Place the ball in the center.",
+      "Build a structure of cups around or on top of it.",
+      "Then carefully unstack without the ball rolling away."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "72",
+    "title": "Face the Sticky Note",
+    "category": ["Easy", "Solo", "Face"],
+    "materials": ["Sticky notes"],
+    "description": "Stick sticky notes to your face using only your face muscles to position them (advanced version).",
+    "instructions": [
+      "Try to get sticky notes to stick using forehead, cheeks, and chin movements.",
+      "Hands may place the note initially, but final positioning is facial."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "73",
+    "title": "Paper Bridge",
+    "category": ["Hard", "Solo", "Stacking"],
+    "materials": ["Sheets of paper", "2 books or cups as supports", "Small weight (coin or eraser)"],
+    "description": "Build a paper bridge that can hold a small weight.",
+    "instructions": [
+      "Span a gap between two supports using only paper.",
+      "The bridge must hold a coin or small object for 3 seconds."
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "id": "74",
+    "title": "Fastest Paper Ball",
+    "category": ["Easy", "Solo", "Speed"],
+    "materials": ["Sheets of paper"],
+    "description": "Crumple paper into the tightest, smallest ball possible.",
+    "instructions": [
+      "Take one sheet of paper.",
+      "Crumple it into the smallest dense ball you can.",
+      "Smallest diameter at the end of 60 seconds wins."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "75",
+    "title": "Knee Balloon Walk",
+    "category": ["Medium", "Solo", "Physical"],
+    "materials": ["1 balloon"],
+    "description": "Walk while keeping a balloon between your knees the entire time.",
+    "instructions": [
+      "Place balloon between knees.",
+      "Walk a longer distance or complete a simple obstacle path.",
+      "Dropping it means restart."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "76",
+    "title": "Coin Tower One Hand",
+    "category": ["Hard", "Solo", "Precision"],
+    "materials": ["40+ coins"],
+    "description": "Build the tallest coin tower possible using only one hand and no sliding coins into place.",
+    "instructions": [
+      "Pick up and place each coin with one hand only.",
+      "No using the table edge to help slide coins.",
+      "Tallest standing tower wins."
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "id": "77",
+    "title": "Silent Scream Face",
+    "category": ["Easy", "Solo", "No Materials", "Mental"],
+    "materials": [],
+    "description": "Make the most dramatic silent scream face and hold it.",
+    "instructions": [
+      "On 'go', make your best silent scream expression.",
+      "Hold the face without laughing or breaking character.",
+      "Last person still holding the face wins (or most creative)."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "78",
+    "title": "Straw Wrapper Race",
+    "category": ["Easy", "Solo", "Precision"],
+    "materials": ["Straws with paper wrappers"],
+    "description": "Shoot straw wrappers by blowing through the straw.",
+    "instructions": [
+      "Leave the wrapper on the straw.",
+      "Blow hard to shoot the wrapper off like a dart.",
+      "Aim for distance or a target."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "79",
+    "title": "Double Cookie Face",
+    "category": ["Hard", "Solo", "Face"],
+    "materials": ["2 cookies"],
+    "description": "Move two cookies from forehead to mouth at the same time or one after another.",
+    "instructions": [
+      "Place two cookies on your forehead (or one then the other).",
+      "Work both down to your mouth using only facial muscles."
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "id": "80",
+    "title": "Cup Mouth Carry",
+    "category": ["Medium", "Solo", "Physical"],
+    "materials": ["1 plastic cup"],
+    "description": "Carry a cup across a room using only your mouth.",
+    "instructions": [
+      "Grip the cup rim with your teeth or lips.",
+      "Walk a set distance without dropping it.",
+      "No hands."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "81",
+    "title": "Playing Card Flick Tower",
+    "category": ["Hard", "Solo", "Precision"],
+    "materials": ["Deck of cards", "1 cup or small target"],
+    "description": "Flick cards trying to knock over or land on a small tower/cup.",
+    "instructions": [
+      "Build a tiny cup or card target.",
+      "Flick cards from a distance to hit it.",
+      "Most successful hits win."
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "id": "82",
+    "title": "Balloon Head Balance",
+    "category": ["Medium", "Solo", "Balance"],
+    "materials": ["1 balloon"],
+    "description": "Balance a balloon on top of your head while walking.",
+    "instructions": [
+      "Place balloon on your head.",
+      "Walk a path without it falling.",
+      "No hands allowed to adjust."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "83",
+    "title": "Fastest Envelope Stuff",
+    "category": ["Easy", "Solo", "Speed"],
+    "materials": ["Envelopes", "Sheets of paper"],
+    "description": "Fold papers and stuff them into envelopes as fast as possible.",
+    "instructions": [
+      "Fold each paper to fit.",
+      "Insert into envelopes.",
+      "Most completed envelopes wins."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "84",
+    "title": "One Foot Balance",
+    "category": ["Medium", "Solo", "Balance", "No Materials"],
+    "materials": [],
+    "description": "Stand on one foot for the full 60 seconds.",
+    "instructions": [
+      "Choose one foot and lift the other.",
+      "Stay balanced without touching the ground with the raised foot.",
+      "Arms may be used for balance."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "85",
+    "title": "Tissue Box Empty (Hands Free)",
+    "category": ["Hard", "Solo", "Physical"],
+    "materials": ["Empty tissue box", "Ping pong balls or paper balls", "Belt"],
+    "description": "Empty a tissue box attached to your back or side using only body movement.",
+    "instructions": [
+      "Attach the filled tissue box to your waist or lower back.",
+      "Jump, shake, and twist to empty it.",
+      "No hands touching the box."
+    ],
+    "difficulty": "Hard"
+  },
+  {
+    "id": "86",
+    "title": "Pencil Eraser Flick",
+    "category": ["Easy", "Solo", "Precision"],
+    "materials": ["Pencils with erasers", "Target"],
+    "description": "Flick pencil erasers (or the pencil itself) toward a target.",
+    "instructions": [
+      "Use a flicking motion to launch the eraser.",
+      "Aim for a cup or marked zone.",
+      "Most accurate landings win."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "87",
+    "title": "Human Mirror",
+    "category": ["Easy", "Team", "No Materials", "Mental"],
+    "materials": [],
+    "description": "One player performs actions; the partner must mirror them perfectly.",
+    "instructions": [
+      "Player A performs a series of movements.",
+      "Player B must copy them as closely as possible in real time.",
+      "Host judges accuracy at the end of 60 seconds."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "88",
+    "title": "Cup Tower Demolition",
+    "category": ["Easy", "Solo", "Stacking"],
+    "materials": ["15+ plastic cups"],
+    "description": "Build a tall tower of cups, then knock it down in a controlled way or rebuild.",
+    "instructions": [
+      "Build the tallest single-stack tower possible.",
+      "Optional: knock it down and rebuild once within the minute."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "89",
+    "title": "Cotton Ball Blow",
+    "category": ["Easy", "Solo", "Blowing"],
+    "materials": ["Cotton balls", "Straws (optional)", "Target line or cup"],
+    "description": "Blow cotton balls across a table to a finish line.",
+    "instructions": [
+      "Blow cotton balls (with or without a straw) across a surface.",
+      "Get as many as possible across a finish line or into a cup."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "90",
+    "title": "Shoe Toss Accuracy",
+    "category": ["Medium", "Solo", "Precision"],
+    "materials": ["1 shoe"],
+    "description": "Toss a shoe underhand or side-arm into a target zone.",
+    "instructions": [
+      "Stand behind a line.",
+      "Toss the shoe toward a marked circle, chair, or box.",
+      "Closest or most successful landings win."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "91",
+    "title": "Memory Tray (Quick Version)",
+    "category": ["Medium", "Solo", "Mental"],
+    "materials": ["8–12 small household items", "Tray or table", "Cloth or paper to cover"],
+    "description": "Memorize items on a tray, then recall as many as possible after they are covered.",
+    "instructions": [
+      "Study the items for 15–20 seconds.",
+      "Cover them.",
+      "List as many as you can remember in the remaining time."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "92",
+    "title": "Balloon Pop Chain",
+    "category": ["Easy", "Solo", "Physical"],
+    "materials": ["Several balloons"],
+    "description": "Sit or stomp to pop as many balloons as possible.",
+    "instructions": [
+      "Inflated balloons are placed on the floor.",
+      "Pop them by sitting or carefully stomping.",
+      "Most balloons popped wins."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "93",
+    "title": "Card Suit Sort",
+    "category": ["Easy", "Solo", "Speed"],
+    "materials": ["1 deck of cards"],
+    "description": "Sort a shuffled deck into the four suits as fast as possible.",
+    "instructions": [
+      "Start with a shuffled deck.",
+      "Separate into Hearts, Diamonds, Clubs, and Spades.",
+      "All four piles complete when time ends."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "94",
+    "title": "Nose Tissue Push",
+    "category": ["Medium", "Solo", "Precision"],
+    "materials": ["Tissues or cotton pads"],
+    "description": "Push tissues across a table using only your nose.",
+    "instructions": [
+      "No hands allowed.",
+      "Use your nose to slide tissues toward a goal line.",
+      "Most tissues across the line wins."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "95",
+    "title": "One Minute Dance Freeze",
+    "category": ["Easy", "Solo", "No Materials", "Physical"],
+    "materials": [],
+    "description": "Dance freely, then freeze instantly when the host says 'Freeze' (multiple times).",
+    "instructions": [
+      "Dance energetically.",
+      "When host calls 'Freeze', hold your pose perfectly still.",
+      "Moving during freeze = out. Survive all freezes."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "96",
+    "title": "Paper Airplane Distance",
+    "category": ["Easy", "Solo", "Precision"],
+    "materials": ["Sheets of paper"],
+    "description": "Build and throw paper airplanes for maximum distance.",
+    "instructions": [
+      "Fold one or more airplanes.",
+      "Throw for distance within the minute.",
+      "Longest single flight wins."
+    ],
+    "difficulty": "Easy"
+  },
+  {
+    "id": "97",
+    "title": "Cup Balance on Head",
+    "category": ["Medium", "Solo", "Balance"],
+    "materials": ["1 plastic cup"],
+    "description": "Walk while balancing an empty cup on your head.",
+    "instructions": [
+      "Place the cup on your head.",
+      "Walk a path without holding it.",
+      "If it falls, pick it up and continue (or restart for stricter rules)."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "98",
+    "title": "Fastest Rubber Band Ball",
+    "category": ["Medium", "Solo", "Speed"],
+    "materials": ["Many rubber bands"],
+    "description": "Wrap rubber bands around each other to form a ball as large as possible.",
+    "instructions": [
+      "Start wrapping rubber bands into a growing ball.",
+      "Largest diameter or most bands used wins."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "99",
+    "title": "Blindfolded Item Find",
+    "category": ["Medium", "Solo", "Mental"],
+    "materials": ["Several distinct household items", "Blindfold"],
+    "description": "While blindfolded, find and identify specific items by touch.",
+    "instructions": [
+      "Items are placed on a table.",
+      "Blindfolded player must locate and correctly name as many as possible."
+    ],
+    "difficulty": "Medium"
+  },
+  {
+    "id": "100",
+    "title": "Final Countdown Pose",
+    "category": ["Easy", "Solo", "No Materials", "Physical"],
+    "materials": [],
+    "description": "Hold your most dramatic victory pose for the full remaining time after a short setup.",
+    "instructions": [
+      "On 'go', strike your best victory or superhero pose.",
+      "Hold it perfectly still and confident until the buzzer.",
+      "Most committed and creative pose wins."
+    ],
+    "difficulty": "Easy"
+  }
+]
