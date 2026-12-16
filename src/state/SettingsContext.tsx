@@ -1,0 +1,74 @@
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import type { ReactNode } from 'react'
+import { DEFAULT_THEME, applyTheme, isThemeId } from '../themes/themes'
+import type { ThemeId } from '../themes/themes'
+import { readStored, writeStored } from './storage'
+
+export type TurnMode = 'turns' | 'simultaneous'
+
+export interface Settings {
+  theme: ThemeId
+  soundOn: boolean
+  speechOn: boolean
+  tickOn: boolean
+  voiceURI: string | null
+  volume: number
+  turnMode: TurnMode
+}
+
+export const DEFAULT_SETTINGS: Settings = {
+  theme: DEFAULT_THEME,
+  soundOn: true,
+  speechOn: true,
+  tickOn: false,
+  voiceURI: null,
+  volume: 0.8,
+  turnMode: 'turns',
+}
+
+/** Field-by-field validation: bad values fall back to defaults. */
+export function validateSettings(value: unknown): Settings {
+  const v = (typeof value === 'object' && value !== null ? value : {}) as Record<string, unknown>
+  const d = DEFAULT_SETTINGS
+  const bool = (x: unknown, fallback: boolean) => (typeof x === 'boolean' ? x : fallback)
+  return {
+    theme: isThemeId(v.theme) ? v.theme : d.theme,
+    soundOn: bool(v.soundOn, d.soundOn),
+    speechOn: bool(v.speechOn, d.speechOn),
+    tickOn: bool(v.tickOn, d.tickOn),
+    voiceURI: typeof v.voiceURI === 'string' ? v.voiceURI : null,
+    volume: typeof v.volume === 'number' && v.volume >= 0 && v.volume <= 1 ? v.volume : d.volume,
+    turnMode: v.turnMode === 'simultaneous' ? 'simultaneous' : 'turns',
+  }
+}
+
+interface SettingsContextValue {
+  settings: Settings
+  update: (patch: Partial<Settings>) => void
+}
+
+const SettingsContext = createContext<SettingsContextValue | null>(null)
+
+export function SettingsProvider({ children }: { children: ReactNode }) {
+  const [settings, setSettings] = useState<Settings>(
+    () => readStored('settings', validateSettings) ?? DEFAULT_SETTINGS,
+  )
+
+  useEffect(() => {
+    applyTheme(settings.theme)
+    writeStored('settings', settings)
+  }, [settings])
+
+  const update = useCallback(
+    (patch: Partial<Settings>) => setSettings((s) => validateSettings({ ...s, ...patch })),
+    [],
+  )
+  const value = useMemo(() => ({ settings, update }), [settings, update])
+  return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>
+}
+
+export function useSettings(): SettingsContextValue {
+  const ctx = useContext(SettingsContext)
+  if (!ctx) throw new Error('useSettings must be used inside SettingsProvider')
+  return ctx
+}

@@ -40,14 +40,12 @@ export function GamesProvider({ children }: { children: ReactNode }) {
   return <GamesContext.Provider value={value}>{children}</GamesContext.Provider>
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
 export function useGamesState(): GamesContextValue {
   const ctx = useContext(GamesContext)
   if (!ctx) throw new Error('useGamesState must be used inside GamesProvider')
   return ctx
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
 export function useMaterialIndex(games: Game[]) {
   return useMemo(() => buildMaterialIndex(games), [games])
 }

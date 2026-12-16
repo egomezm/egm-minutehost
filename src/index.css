@@ -1,1 +1,80 @@
 @import 'tailwindcss';
+
+/* Defaults = Neon Game Show; src/themes/themes.ts overrides these at runtime. */
+@theme {
+  --color-bg: #0b0b1f;
+  --color-surface: #1a1a42;
+  --color-text: #ffffff;
+  --color-muted: #c8c8ee;
+  --color-accent: #ffd23f;
+  --color-on-accent: #0b0b1f;
+  --color-accent2: #00e5ff;
+  --color-danger: #ff6b87;
+  --color-success: #3cf08a;
+  --color-border: #8a8ae6;
+  --font-display: 'Trebuchet MS', 'Arial Black', system-ui, sans-serif;
+}
+
+/* TV-first type scale: ~24px on 1080p, capped at 40px on 4K; never below 16px. */
+html {
+  font-size: clamp(16px, 1.25vw, 40px);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+
+:focus-visible {
+  outline: 0.2rem solid var(--color-accent2);
+  outline-offset: 0.2rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 1rem;
+  border: 0.15rem solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  padding: 0.6rem 1.4rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.btn:hover:not(:disabled) {
+  transform: scale(1.04);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+.btn-big {
+  padding: 1rem 3rem;
+  font-size: 2.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
