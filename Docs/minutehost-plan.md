@@ -178,8 +178,8 @@ No network calls except the local JSON. No accounts or tracking. Team names rend
 | T-06 | Materials page | T-02, T-03 | Done |
 | T-07 | Categories page | T-02, T-03 | Done |
 | T-08 | Session state, team setup (2–8), turn/simultaneous toggle, persistence | T-03 | Done |
-| T-09 | Countdown hook and timer view (ring, intro, urgency, buzzer, tick) | T-04 | Todo |
-| T-10 | Play page: selection (random/list/category), game display, flow | T-02, T-08, T-09 | Todo |
+| T-09 | Countdown hook and timer view (ring, intro, urgency, buzzer, tick) | T-04 | Done |
+| T-10 | Play page: selection (random/list/category), game display, flow | T-02, T-08, T-09 | Done |
 | T-11 | Scoring, leaderboard, winner screen, confetti | T-10 | Todo |
 | T-12 | Accessibility, 1080p/4K polish, E2E full-flow test | T-11 | Todo |
 | T-13 | README, release notes, Akkeris preview deploy | T-12 | Todo |

@@ -1,4 +1,4 @@
-import { loadGames, parseGames } from './games'
+import { loadGames, parseGames, pickRandomGame } from './games'
 
 const valid = {
   id: '1',
@@ -30,5 +30,20 @@ describe('loadGames', () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 404 }))
     await expect(loadGames()).rejects.toThrow('404')
     vi.unstubAllGlobals()
+  })
+})
+
+describe('pickRandomGame', () => {
+  const mk = (id: string) => ({ ...valid, id })
+  const games = [mk('1'), mk('2'), mk('3')]
+
+  it('prefers unplayed games and avoids the current one', () => {
+    for (let i = 0; i < 20; i++) expect(pickRandomGame(games, ['1'], '2')?.id).toBe('3')
+  })
+
+  it('falls back to repeats once everything was played, and handles empty lists', () => {
+    expect(pickRandomGame(games, ['1', '2', '3'], null, () => 0)?.id).toBe('1')
+    expect(pickRandomGame([mk('1')], [], '1')?.id).toBe('1')
+    expect(pickRandomGame([], [], null)).toBeNull()
   })
 })

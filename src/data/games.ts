@@ -52,3 +52,17 @@ export function getCategories(games: Game[]): CategoryInfo[] {
 export function filterByCategory(games: Game[], category: string | null): Game[] {
   return category ? games.filter((g) => g.category.includes(category)) : games
 }
+
+/** Random game from `games`, preferring unplayed ones and never the current one when avoidable. */
+export function pickRandomGame(
+  games: Game[],
+  playedIds: string[],
+  currentId: string | null,
+  rng: () => number = Math.random,
+): Game | null {
+  const notCurrent = games.filter((g) => g.id !== currentId)
+  const pool = notCurrent.length > 0 ? notCurrent : games
+  const unplayed = pool.filter((g) => !playedIds.includes(g.id))
+  const choices = unplayed.length > 0 ? unplayed : pool
+  return choices.length > 0 ? choices[Math.floor(rng() * choices.length)] : null
+}
