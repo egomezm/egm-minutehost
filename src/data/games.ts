@@ -30,7 +30,7 @@ export function parseGames(data: unknown): Game[] {
   return games
 }
 
-export async function loadGames(url = '/m2w-games.json'): Promise<Game[]> {
+export async function loadGames(url = `${import.meta.env.BASE_URL}m2w-games.json`): Promise<Game[]> {
   const res = await fetch(url)
   if (!res.ok) throw new Error(`Could not load games (HTTP ${res.status})`)
   return parseGames(await res.json())

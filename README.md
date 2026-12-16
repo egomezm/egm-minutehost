@@ -54,7 +54,11 @@ First E2E run: `npx playwright install chromium`.
 Major.Minor.Patch, stored in `package.json` (`version`, starting at `0.1.0`) and shown in the footer.
 Bump with `npm version patch|minor|major --no-git-tag-version` and add an entry to `RELEASE_NOTES.md`.
 
-## Static hosting
+## Static hosting (GitHub Pages)
 
-The app is a purely static site: `npm run build` outputs `dist/`, which can be served by any static host.
-Unknown paths must fall back to `index.html` so deep links like `/play` work.
+The app is a purely static site. Live URL: https://egomezm.github.io/egm-minutehost/
+
+- `npm run build` outputs `dist/` for root-hosted use (also copies `index.html` to `404.html`).
+- `npm run build:pages` builds with base path `/egm-minutehost/` (set via `VITE_BASE`). To preview it locally: `VITE_BASE=/egm-minutehost/ npm run preview`.
+- `.github/workflows/pages.yml` runs checks, builds and deploys to GitHub Pages on every push to `main`.
+- Deep links like `/egm-minutehost/play` work through the `404.html` fallback, which is the same SPA shell.
