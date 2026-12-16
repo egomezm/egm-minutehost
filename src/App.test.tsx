@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import App from './App'
@@ -15,7 +15,7 @@ test('navigation and theme switching work', async () => {
       <App />
     </MemoryRouter>,
   )
-  await user.click(screen.getByRole('link', { name: 'Materials' }))
+  await user.click(within(screen.getByRole('navigation')).getByRole('link', { name: 'Materials' }))
   expect(screen.getByRole('heading', { name: 'Materials' })).toBeInTheDocument()
   await user.selectOptions(screen.getByLabelText('Theme'), 'light')
   expect(document.documentElement.dataset.theme).toBe('light')
