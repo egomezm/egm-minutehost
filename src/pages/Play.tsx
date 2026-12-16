@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { ConfirmDialog } from '../components/ConfirmDialog'
+import { Leaderboard } from '../components/Leaderboard'
+import { ScoreEntry } from '../components/ScoreEntry'
+import { Winner } from '../components/Winner'
 import { GameDisplay } from '../components/GameDisplay'
 import { GameSelect } from '../components/GameSelect'
 import { GamesGate } from '../components/GamesGate'
@@ -20,6 +23,7 @@ function PlayArea({ games }: { games: Game[] }) {
   const { say, play } = useHost()
   const [params, setParams] = useSearchParams()
   const [confirmNew, setConfirmNew] = useState(false)
+  const [stage, setStage] = useState<'play' | 'score' | 'board'>('play')
 
   const categories = getCategories(games)
   const requested = params.get('category')
@@ -29,6 +33,8 @@ function PlayArea({ games }: { games: Game[] }) {
 
   const team = session.teams[session.turnIndex]
   const teamLabel = settings.turnMode === 'turns' ? `${team.name}'s turn` : 'All teams play'
+
+  const scoredTeams = settings.turnMode === 'turns' ? [team] : session.teams
 
   const countdown = useCountdown({
     onIntro: (n) => {
@@ -51,6 +57,7 @@ function PlayArea({ games }: { games: Game[] }) {
 
   const choose = (game: Game) => {
     countdown.reset()
+    setStage('play')
     dispatch({ type: 'selectGame', id: game.id })
     say(
       settings.turnMode === 'turns'
@@ -87,6 +94,16 @@ function PlayArea({ games }: { games: Game[] }) {
   const setCategory = (name: string | null) =>
     setParams(name ? { category: name } : {}, { replace: true })
 
+  const openScoring = () => {
+    countdown.reset()
+    setStage('score')
+  }
+
+  const nextRound = () => {
+    dispatch({ type: 'nextRound' })
+    setStage('play')
+  }
+
   const toggleTimer = () => {
     if (countdown.phase === 'idle') countdown.start()
     else if (countdown.phase === 'running') countdown.pause()
@@ -94,17 +111,21 @@ function PlayArea({ games }: { games: Game[] }) {
   }
 
   const onSpace = () => {
-    if (!current) pickRandom()
+    if (stage === 'board') nextRound()
+    else if (stage === 'score') return
+    else if (!current) pickRandom()
     else toggleTimer()
   }
 
   useHotkeys(
-    { ' ': onSpace, r: () => countdown.reset(), n: pickRandom },
-    session.phase === 'playing' && !confirmNew,
+    { ' ': onSpace, r: () => countdown.reset(), n: stage === 'board' ? nextRound : pickRandom },
+    session.phase === 'playing' && !confirmNew && stage !== 'score',
   )
 
   if (session.phase === 'setup') return <TeamSetup onStart={() => {}} />
-  if (session.phase === 'finished') return <h1 className="text-6xl">Finished</h1>
+  if (session.phase === 'finished') {
+    return <Winner teams={session.teams} onNewGame={() => dispatch({ type: 'newGame' })} />
+  }
 
   return (
     <>
@@ -112,12 +133,35 @@ function PlayArea({ games }: { games: Game[] }) {
         <p className="font-bold">
           Round {session.round} · {teamLabel}
         </p>
-        <button className="btn" onClick={() => setConfirmNew(true)}>
-          New game
-        </button>
+        <div className="flex gap-3">
+          <button className="btn" onClick={() => dispatch({ type: 'finish' })}>
+            🏁 Finish game
+          </button>
+          <button className="btn" onClick={() => setConfirmNew(true)}>
+            New game
+          </button>
+        </div>
       </div>
 
-      {current ? (
+      {stage === 'score' && current ? (
+        <ScoreEntry
+          teams={scoredTeams}
+          results={session.results}
+          gameTitle={current.title}
+          onResult={(teamId, result) => {
+            dispatch({ type: 'setResult', teamId, result })
+            play(result === 'pass' ? 'pass' : 'fail')
+          }}
+          onDone={() => setStage('board')}
+        />
+      ) : stage === 'board' ? (
+        <Leaderboard
+          teams={session.teams}
+          round={session.round}
+          onNext={nextRound}
+          onFinish={() => dispatch({ type: 'finish' })}
+        />
+      ) : current ? (
         <GameDisplay
           game={current}
           teamLabel={teamLabel}
@@ -136,7 +180,7 @@ function PlayArea({ games }: { games: Game[] }) {
         />
       )}
 
-      {current && countdown.phase !== 'idle' && (
+      {stage === 'play' && current && countdown.phase !== 'idle' && (
         <TimerView
           phase={countdown.phase}
           remainingMs={countdown.remainingMs}
@@ -147,6 +191,11 @@ function PlayArea({ games }: { games: Game[] }) {
           onTogglePause={toggleTimer}
           onReset={countdown.reset}
           onNext={pickRandom}
+          finishedActions={
+            <button className="btn btn-primary btn-big" onClick={openScoring}>
+              Score round
+            </button>
+          }
         />
       )}
 
