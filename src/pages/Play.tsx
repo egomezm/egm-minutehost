@@ -47,7 +47,7 @@ function PlayArea({ games }: { games: Game[] }) {
     },
     onSecond: (s) => {
       if (settings.tickOn) play('tick')
-      if (s === 10) say('Ten seconds left!')
+      if (settings.callouts.includes(s)) say(s <= 5 ? String(s) : `${s} seconds left`)
     },
     onFinish: () => {
       play('buzzer')

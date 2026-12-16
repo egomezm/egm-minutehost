@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useHost } from '../host/HostContext'
-import { useSettings } from '../state/SettingsContext'
+import { CALLOUT_OPTIONS, useSettings } from '../state/SettingsContext'
 import { getSpeechStatus, getVoices, subscribeSpeechStatus } from '../speech/speech'
 
 function Toggle(props: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
@@ -91,6 +91,28 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
             Voice status: {speechStatus.voices} voices found. {speechStatus.last}.
           </p>
         )}
+        <fieldset className="space-y-2">
+          <legend className="text-2xl">Spoken countdown (seconds left)</legend>
+          <div className="flex flex-wrap gap-3">
+            {CALLOUT_OPTIONS.map((n) => (
+              <label key={n} className="flex items-center gap-2 text-xl">
+                <input
+                  type="checkbox"
+                  className="h-5 w-5 accent-[var(--color-accent)]"
+                  checked={settings.callouts.includes(n)}
+                  onChange={(e) =>
+                    update({
+                      callouts: CALLOUT_OPTIONS.filter((o) =>
+                        o === n ? e.target.checked : settings.callouts.includes(o),
+                      ),
+                    })
+                  }
+                />
+                {n}
+              </label>
+            ))}
+          </div>
+        </fieldset>
         <label className="flex items-center justify-between gap-6 text-2xl">
           Volume
           <input

@@ -4,6 +4,9 @@ import { DEFAULT_THEME, applyTheme, isThemeId } from '../themes/themes'
 import type { ThemeId } from '../themes/themes'
 import { readStored, writeStored } from './storage'
 
+export const CALLOUT_OPTIONS = [55, 50, 45, 40, 35, 30, 25, 20, 15, 10, 5, 4, 3, 2, 1]
+export const DEFAULT_CALLOUTS = [50, 40, 30, 20, 10, 5, 4, 3, 2, 1]
+
 export type TurnMode = 'turns' | 'simultaneous'
 
 export interface Settings {
@@ -14,6 +17,7 @@ export interface Settings {
   voiceURI: string | null
   volume: number
   turnMode: TurnMode
+  callouts: number[]
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -24,6 +28,7 @@ export const DEFAULT_SETTINGS: Settings = {
   voiceURI: null,
   volume: 0.8,
   turnMode: 'turns',
+  callouts: DEFAULT_CALLOUTS,
 }
 
 /** Field-by-field validation: bad values fall back to defaults. */
@@ -39,6 +44,9 @@ export function validateSettings(value: unknown): Settings {
     voiceURI: typeof v.voiceURI === 'string' ? v.voiceURI : null,
     volume: typeof v.volume === 'number' && v.volume >= 0 && v.volume <= 1 ? v.volume : d.volume,
     turnMode: v.turnMode === 'simultaneous' ? 'simultaneous' : 'turns',
+    callouts: Array.isArray(v.callouts)
+      ? CALLOUT_OPTIONS.filter((n) => (v.callouts as unknown[]).includes(n))
+      : d.callouts,
   }
 }
 
