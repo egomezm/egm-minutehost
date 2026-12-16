@@ -56,9 +56,9 @@ Bump with `npm version patch|minor|major --no-git-tag-version` and add an entry 
 
 ## Static hosting (GitHub Pages)
 
-The app is a purely static site. Live URL: https://egomezm.github.io/egm-minutehost/
+The app is a purely static site. Live URL: https://minute-host.egmzone.com/ (GitHub Pages custom domain, served from the root).
 
 - `npm run build` outputs `dist/` for root-hosted use (also copies `index.html` to `404.html`).
-- `npm run build:pages` builds with base path `/egm-minutehost/` (set via `VITE_BASE`). To preview it locally: `VITE_BASE=/egm-minutehost/ npm run preview`.
+- `npm run build:pages` builds with base path `/` (set via `VITE_BASE`), because the custom domain serves from the root. To preview it locally: `npm run preview`.
 - `.github/workflows/pages.yml` runs checks, builds and deploys to GitHub Pages on every push to `main`.
-- Deep links like `/egm-minutehost/play` work through the `404.html` fallback, which is the same SPA shell.
+- Deep links like `/play` work through the `404.html` fallback, which is the same SPA shell.
