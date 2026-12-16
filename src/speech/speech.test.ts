@@ -75,4 +75,44 @@ describe('speech', () => {
     vi.useRealTimers()
     vi.unstubAllGlobals()
   })
+
+  it('retries with another local voice when the first never starts', () => {
+    vi.useFakeTimers()
+    const synth = {
+      speaking: false,
+      pending: false,
+      paused: false,
+      cancel: vi.fn(),
+      speak: vi.fn(),
+      getVoices: () => [
+        { voiceURI: 'silent', name: 'Silent', lang: 'en-US', default: true, localService: true },
+        { voiceURI: 'ok', name: 'Samantha', lang: 'en-US', default: false, localService: true },
+      ],
+    }
+    vi.stubGlobal('speechSynthesis', synth)
+    vi.stubGlobal(
+      'SpeechSynthesisUtterance',
+      class {
+        text: string
+        constructor(text: string) {
+          this.text = text
+        }
+        volume = 1
+        rate = 1
+        lang = ''
+        voice: unknown = null
+        onstart: (() => void) | null = null
+        onend: (() => void) | null = null
+        onerror: ((e: { error: string }) => void) | null = null
+      },
+    )
+    speak('Go', { voiceURI: null, volume: 1 })
+    expect(synth.speak.mock.calls[0][0].voice.voiceURI).toBe('silent')
+    vi.advanceTimersByTime(2600)
+    vi.advanceTimersByTime(100)
+    expect(synth.speak).toHaveBeenCalledTimes(2)
+    expect(synth.speak.mock.calls[1][0].voice.voiceURI).toBe('ok')
+    vi.useRealTimers()
+    vi.unstubAllGlobals()
+  })
 })

@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useHost } from '../host/HostContext'
 import { useSettings } from '../state/SettingsContext'
-import { getVoices } from '../speech/speech'
+import { getSpeechStatus, getVoices, subscribeSpeechStatus } from '../speech/speech'
 
 function Toggle(props: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
@@ -21,6 +21,7 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
   const { settings, update } = useSettings()
   const { say, speechSupported } = useHost()
   const [voices, setVoices] = useState(getVoices)
+  const speechStatus = useSyncExternalStore(subscribeSpeechStatus, getSpeechStatus)
   const closeRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
@@ -84,6 +85,11 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
               ))}
             </select>
           </label>
+        )}
+        {speechSupported && (
+          <p className="text-xl text-muted" aria-live="polite">
+            Voice status: {speechStatus.voices} voices found. {speechStatus.last}.
+          </p>
         )}
         <label className="flex items-center justify-between gap-6 text-2xl">
           Volume
