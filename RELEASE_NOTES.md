@@ -12,4 +12,4 @@ First release.
 - 3 themes (Neon Game Show, Arcade, High-Contrast Light), persisted.
 - Keyboard shortcuts: Space, R, N, F, M.
 - Vitest unit tests and a Playwright full-flow E2E.
-- Dockerfile + nginx config for static hosting.
+- Static build output (`dist/`) deployable to any static host.

@@ -54,14 +54,7 @@ First E2E run: `npx playwright install chromium`.
 Major.Minor.Patch, stored in `package.json` (`version`, starting at `0.1.0`) and shown in the footer.
 Bump with `npm version patch|minor|major --no-git-tag-version` and add an entry to `RELEASE_NOTES.md`.
 
-## Static hosting (Akkeris-friendly)
+## Static hosting
 
-The app is a static SPA. The included `Dockerfile` builds it and serves `dist/` with nginx
-(`nginx.conf` falls back to `index.html` so deep links like `/play` work):
-
-```bash
-docker build -t minutehost .
-docker run --rm -p 8080:80 minutehost
-```
-
-Any Docker-based or static host works the same way; just ensure unknown paths return `index.html`.
+The app is a purely static site: `npm run build` outputs `dist/`, which can be served by any static host.
+Unknown paths must fall back to `index.html` so deep links like `/play` work.
