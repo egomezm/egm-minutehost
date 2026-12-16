@@ -3,7 +3,7 @@
 ## Summary
 - **Title**: Minute to Win It – Host (egm-minutehost)
 - **Owner**: Eduardo Gomez (personal EGM project)
-- **Status**: Draft v2 (awaiting Gate 1 approval)
+- **Status**: Spec approved (Gate 1). Design & Plan in draft (awaiting Gate 2)
 - **Versioning**: Major.Minor.Patch, shown in a small footer. Starts at 0.1.0.
 - **DB table prefix** (if ever needed): `minutehost_`
 
@@ -110,5 +110,78 @@ React + TypeScript, Vite static build, npm, ESLint + Prettier, Vitest, Playwrigh
 ## Assumptions and Open Questions
 - Decided: no Jira ticket (personal learning project). Speech is core but light. Turn mode is a toggle. Style is modern game show with switchable themes and sounds.
 - Stack: your prompt asks for React + Vite + Tailwind CSS. This matches the standards defaults (styling is blank there), so Tailwind is used.
-- Open: team count limits (proposal 2–8 teams). Scoring remains manual pass/fail per team per round.
-- Open: is the buzzer and sound generated in code (proposal) or do you want to supply audio files?
+- Decided: 2–8 teams. Scoring is manual pass/fail per team per round.
+- Decided: all sounds are generated at runtime with Web Audio. No audio files are stored.
+
+---
+
+# Technical Design
+
+## 1. Summary
+A static, client-side SPA: React + TypeScript + Vite + Tailwind CSS. No backend. Games load from `/m2w-games.json` at runtime. Settings and game state persist in localStorage.
+
+## 2. Architecture Overview
+- `public/m2w-games.json`: the supplied game data.
+- `src/data/`: loader, types, and a materials normalizer (strips leading quantities and parenthetical notes, merges singular/plural). Unit tested against the real JSON.
+- `src/state/`: React context + reducer for teams, turn mode, current game, scores and settings. Persisted to localStorage and validated on load.
+- `src/hooks/useCountdown`: timestamp-based 60s timer (performance.now), pause/resume, 3-2-1 intro.
+- `src/audio/`: Web Audio synth (click, nav, start, tick, win, buzzer), created on first user gesture. Nothing stored.
+- `src/speech/`: wrapper over speechSynthesis (feature-detected, voice and volume setting, cancels on skip).
+- `src/themes/`: CSS-variable themes (Neon Game Show default, Arcade, High-Contrast Light) mapped to Tailwind tokens.
+- `src/pages/`: Home, Materials, Categories, Play, using React Router. `/play?category=X` filters.
+- Footer shows the version (from package.json), starting 0.1.0.
+
+## 3. Technology Choices
+| Item | Choice | Reason |
+|---|---|---|
+| Framework | React + TypeScript + Vite | Standards default, static build |
+| Styling | Tailwind CSS | Requested in prompt |
+| Routing | react-router | Four routes with query params |
+| Tests | Vitest + Testing Library, Playwright E2E | Standards |
+| Lint | ESLint + Prettier | Standards |
+| Confetti | Small in-house canvas effect | No extra dependency, keeps it light |
+
+No deviations from the preferred stack.
+
+## 4. Data Model
+- `Game {id, title, category[], materials[], description, instructions[], difficulty}`
+- `Team {id, name, score, color}` (2–8)
+- `Settings {theme, soundOn, speechOn, tickOn, voiceURI, volume, turnMode: 'turns' | 'simultaneous'}`
+- `Session {teams, playedGameIds, currentGameId, round}`
+- localStorage keys are prefixed `minutehost_`.
+
+## 5. API / Interface Design
+- Routes: `/`, `/materials`, `/categories`, `/play`, `/play?category=<name>`.
+- Data contract: `GET /m2w-games.json`. On failure show an error with a retry button. Invalid entries are skipped and logged.
+- Keyboard: Space start/pause, R reset, N next, F fullscreen, M mute.
+- Play flow: Select, Game view, Intro 3-2-1, Countdown, Time's up, Score entry, Leaderboard, Next.
+
+## 6. Security Considerations
+No network calls except the local JSON. No accounts or tracking. Team names render as text only. localStorage data is validated before use. Audio and speech start only after a user gesture.
+
+## 7. Risks & Mitigations
+- **Autoplay blocked**: audio unlocks on the first click ("Start Playing").
+- **Speech voices vary by browser/OS**: feature detection, voice picker, on-screen fallback.
+- **Messy free-text materials**: normalizer plus tests. Cards show the original text.
+- **Timer drift or background-tab throttling**: timestamp-based, not tick-counted.
+- **TV legibility**: test at 1080p and 4K with a minimum text-size token.
+
+## 8. Task Breakdown
+
+| ID | Title | Depends On | Status |
+|---|---|---|---|
+| T-01 | Scaffold Vite + React + TS + Tailwind, ESLint/Prettier, Vitest, Playwright, version footer | – | Todo |
+| T-02 | Data types, loader, materials normalizer + tests | T-01 | Todo |
+| T-03 | Theme system (3 themes) and layout shell with nav | T-01 | Todo |
+| T-04 | Audio synth, speech wrapper, settings panel | T-03 | Todo |
+| T-05 | Home page | T-03 | Todo |
+| T-06 | Materials page | T-02, T-03 | Todo |
+| T-07 | Categories page | T-02, T-03 | Todo |
+| T-08 | Session state, team setup (2–8), turn/simultaneous toggle, persistence | T-03 | Todo |
+| T-09 | Countdown hook and timer view (ring, intro, urgency, buzzer, tick) | T-04 | Todo |
+| T-10 | Play page: selection (random/list/category), game display, flow | T-02, T-08, T-09 | Todo |
+| T-11 | Scoring, leaderboard, winner screen, confetti | T-10 | Todo |
+| T-12 | Accessibility, 1080p/4K polish, E2E full-flow test | T-11 | Todo |
+| T-13 | README, release notes, Akkeris preview deploy | T-12 | Todo |
+
+Each task ships as a small PR (branch `feature/T-xx-name`) with tests. Production deploy still needs Gate 3.
