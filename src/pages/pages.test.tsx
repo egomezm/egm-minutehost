@@ -38,20 +38,49 @@ test('home has title, start button and links; start goes to /play', async () => 
   expect(screen.getByTestId('where')).toHaveTextContent('/play')
 })
 
-test('materials page lists cards and filters by search', async () => {
+test('materials page lists collapsible cards and filters by search', async () => {
   const user = userEvent.setup()
   renderAt('/materials')
   expect(await screen.findByText(/materials$/i, { selector: 'p' })).toBeInTheDocument()
   await user.type(screen.getByRole('searchbox'), 'oreo')
-  expect(screen.getByRole('heading', { name: 'Cookie' })).toBeInTheDocument()
-  expect(screen.queryByRole('heading', { name: 'Balloon' })).not.toBeInTheDocument()
+  const cookie = screen.getByRole('button', { name: /^Cookie/ })
+  expect(cookie).toHaveAttribute('aria-expanded', 'false')
+  expect(screen.queryByRole('button', { name: /^Balloon/ })).not.toBeInTheDocument()
+  await user.click(cookie)
+  expect(cookie).toHaveAttribute('aria-expanded', 'true')
+  expect(screen.getByRole('button', { name: 'Cookie Face' })).toBeInTheDocument()
 })
 
-test('categories page shows all 17 and links to play filtered', async () => {
+test('materials sort by usage and name in both directions', async () => {
+  const user = userEvent.setup()
+  renderAt('/materials')
+  await screen.findByText(/materials$/i, { selector: 'p' })
+  const names = () =>
+    screen
+      .getAllByRole('heading', { level: 2 })
+      .map((h) => (h.textContent ?? '').replace(/\d+$/, ''))
+  await user.selectOptions(screen.getByLabelText('Sort'), 'alpha-desc')
+  const desc = names()
+  expect(desc).toEqual([...desc].sort((a, b) => b.localeCompare(a)))
+  const counts = () =>
+    screen.getAllByLabelText(/^Used in \d+ games?$/).map((e) => Number(e.textContent))
+  await user.selectOptions(screen.getByLabelText('Sort'), 'used-asc')
+  const asc = counts()
+  expect(asc).toEqual([...asc].sort((a, b) => a - b))
+  await user.selectOptions(screen.getByLabelText('Sort'), 'used-desc')
+  const most = counts()
+  expect(most).toEqual([...most].sort((a, b) => b - a))
+})
+
+test('categories page shows all 17 and expands to a play link', async () => {
+  const user = userEvent.setup()
   renderAt('/categories')
-  const links = await within(await screen.findByRole('list')).findAllByRole('link')
-  expect(links).toHaveLength(17)
-  expect(links[0].getAttribute('href')).toMatch(/^\/play\?category=/)
+  const solo = await screen.findByRole('button', { name: /^Solo/ })
+  expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(17)
+  await user.click(solo)
+  expect(screen.getByRole('link', { name: /Play Solo games/ }).getAttribute('href')).toBe(
+    '/play?category=Solo',
+  )
 })
 
 test('shows a retry button when games fail to load', async () => {

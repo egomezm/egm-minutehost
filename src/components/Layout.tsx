@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { NavLink, Outlet } from 'react-router'
+import { Link, NavLink, Outlet } from 'react-router'
 import { useFullscreen } from '../hooks/useFullscreen'
 import { useHotkeys } from '../hooks/useHotkeys'
 import { useHost } from '../host/HostContext'
@@ -78,9 +78,9 @@ export function Layout() {
   return (
     <div className="flex h-dvh flex-col">
       <header className="flex items-center justify-between gap-4 border-b-2 border-border py-2 pr-[11.5rem] pl-6">
-        <span className="font-display text-xl font-black whitespace-nowrap text-accent">
-          Minute to Win It – Host
-        </span>
+        <Link to="/" aria-label="Minute to Win It – Host, home" className="shrink-0">
+          <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="" className="h-12 w-12" />
+        </Link>
         <nav aria-label="Main" className="flex gap-2">
           {links.map((l) => (
             <NavLink

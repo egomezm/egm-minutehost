@@ -22,9 +22,9 @@ test('host a full party round from the keyboard-friendly UI', async ({ page }) =
   // Browse pages
   await page.getByRole('navigation').getByRole('link', { name: 'Materials' }).click()
   await page.getByRole('searchbox').fill('oreo')
-  await expect(page.getByRole('heading', { name: 'Cookie' })).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Cookie/ })).toBeVisible()
   await page.getByRole('navigation').getByRole('link', { name: 'Categories' }).click()
-  await expect(page.getByRole('main').getByRole('link')).toHaveCount(17)
+  await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveCount(17)
 
   // Theme persists across reloads
   await page.getByLabel('Theme').selectOption('arcade')
@@ -40,7 +40,8 @@ test('host a full party round from the keyboard-friendly UI', async ({ page }) =
 
   // Pick from a category-filtered list
   await page.goto('/categories')
-  await page.getByRole('link', { name: /^Solo/ }).click()
+  await page.getByRole('button', { name: /^Solo/ }).click()
+  await page.getByRole('link', { name: /Play Solo games/ }).click()
   await expect(page).toHaveURL(/\/play\?category=Solo/)
   await page.getByRole('list').getByRole('button').first().click()
   await expect(page.getByRole('button', { name: /start timer/i })).toBeVisible()
