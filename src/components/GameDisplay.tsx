@@ -1,4 +1,5 @@
 import type { Game } from '../data/types'
+import { useHost } from '../host/HostContext'
 
 interface Props {
   game: Game
@@ -10,6 +11,15 @@ interface Props {
 const panelText = { fontSize: 'min(3.3vh, 2.25rem)', lineHeight: 1.25 }
 
 export function GameDisplay({ game, onStartTimer, onChange }: Props) {
+  const { say } = useHost()
+  const readMaterials = () =>
+    say(
+      game.materials.length === 0
+        ? 'You need nothing! Just you.'
+        : `You need: ${game.materials.join(', ')}.`,
+    )
+  const readInstructions = () =>
+    say(`How to play. ${game.instructions.map((t, i) => `Step ${i + 1}. ${t}`).join(' ')}`)
   const tags = [game.difficulty, ...game.category.filter((c) => c !== game.difficulty)]
   return (
     <section aria-labelledby="game-title" className="flex min-h-0 flex-1 flex-col gap-3">
@@ -33,7 +43,16 @@ export function GameDisplay({ game, onStartTimer, onChange }: Props) {
 
       <div className="grid min-h-0 flex-1 grid-cols-1 grid-rows-[minmax(0,1fr)] gap-5 lg:grid-cols-[1fr_2fr]">
         <div className="min-h-0 overflow-y-auto rounded-2xl border-2 border-border bg-surface p-4">
-          <h2 className="mb-1 font-display text-2xl font-black text-accent2">You need</h2>
+          <div className="mb-1 flex items-center justify-between gap-3">
+            <h2 className="font-display text-2xl font-black text-accent2">You need</h2>
+            <button
+              className="btn btn-sm"
+              onClick={readMaterials}
+              aria-label="Read materials aloud"
+            >
+              🔊 Read
+            </button>
+          </div>
           {game.materials.length === 0 ? (
             <p style={panelText}>Nothing! Just you.</p>
           ) : (
@@ -45,7 +64,16 @@ export function GameDisplay({ game, onStartTimer, onChange }: Props) {
           )}
         </div>
         <div className="min-h-0 overflow-y-auto rounded-2xl border-2 border-border bg-surface p-4">
-          <h2 className="mb-1 font-display text-2xl font-black text-accent2">How to play</h2>
+          <div className="mb-1 flex items-center justify-between gap-3">
+            <h2 className="font-display text-2xl font-black text-accent2">How to play</h2>
+            <button
+              className="btn btn-sm"
+              onClick={readInstructions}
+              aria-label="Read instructions aloud"
+            >
+              🔊 Read
+            </button>
+          </div>
           <ol className="list-inside list-decimal space-y-1" style={panelText}>
             {game.instructions.map((step, i) => (
               <li key={i}>{step}</li>
