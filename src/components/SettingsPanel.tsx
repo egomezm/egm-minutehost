@@ -5,14 +5,14 @@ import { getSpeechStatus, getVoices, subscribeSpeechStatus } from '../speech/spe
 
 function Toggle(props: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
-    <label className="flex items-center justify-between gap-6 text-2xl">
-      {props.label}
+    <label className="flex items-center gap-4 text-2xl">
       <input
         type="checkbox"
-        className="h-8 w-8 accent-[var(--color-accent)]"
+        className="h-8 w-8 flex-none accent-[var(--color-accent)]"
         checked={props.checked}
         onChange={(e) => props.onChange(e.target.checked)}
       />
+      {props.label}
     </label>
   )
 }
@@ -84,7 +84,7 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
           Settings
         </h2>
         <Toggle
-          label="Sound (master)"
+          label="Sounds"
           checked={settings.soundOn}
           onChange={(v) => update({ soundOn: v })}
         />
