@@ -17,23 +17,37 @@ function Toggle(props: { label: string; checked: boolean; onChange: (v: boolean)
   )
 }
 
-function Slider(props: { label: string; value: number; onChange: (v: number) => void }) {
+function ToggleSlider(props: {
+  label: string
+  checked: boolean
+  disabled?: boolean
+  onToggle: (v: boolean) => void
+  value: number
+  onValue: (v: number) => void
+}) {
   return (
-    <label className="flex items-center justify-between gap-6 text-2xl">
-      {props.label}
-      <span className="flex w-1/2 items-center gap-3">
-        <input
-          type="range"
-          min={0}
-          max={1}
-          step={0.05}
-          className="w-full accent-[var(--color-accent)]"
-          value={props.value}
-          onChange={(e) => props.onChange(Number(e.target.value))}
-        />
-        <span className="w-16 text-right tabular-nums">{Math.round(props.value * 100)}%</span>
-      </span>
-    </label>
+    <div className="flex items-center gap-4 text-2xl">
+      <input
+        type="checkbox"
+        aria-label={`${props.label} on`}
+        className="h-8 w-8 flex-none accent-[var(--color-accent)]"
+        checked={props.checked}
+        disabled={props.disabled}
+        onChange={(e) => props.onToggle(e.target.checked)}
+      />
+      <span className="flex-1">{props.label}</span>
+      <input
+        type="range"
+        aria-label={props.label}
+        min={0}
+        max={1}
+        step={0.05}
+        className="w-1/2 accent-[var(--color-accent)]"
+        value={props.value}
+        onChange={(e) => props.onValue(Number(e.target.value))}
+      />
+      <span className="w-16 text-right tabular-nums">{Math.round(props.value * 100)}%</span>
+    </div>
   )
 }
 
@@ -74,20 +88,27 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
           checked={settings.soundOn}
           onChange={(v) => update({ soundOn: v })}
         />
-        <Toggle
-          label="Soft ticking during countdown"
-          checked={settings.tickOn}
-          onChange={(v) => update({ tickOn: v })}
-        />
-        <Toggle
-          label="Background music (10s loop)"
-          checked={settings.musicOn}
-          onChange={(v) => update({ musicOn: v })}
-        />
-        <Toggle
-          label="Host speech"
+        <ToggleSlider
+          label="Host voice volume"
           checked={settings.speechOn && speechSupported}
-          onChange={(v) => update({ speechOn: v })}
+          disabled={!speechSupported}
+          onToggle={(v) => update({ speechOn: v })}
+          value={settings.voiceVolume}
+          onValue={(v) => update({ voiceVolume: v })}
+        />
+        <ToggleSlider
+          label="Background music volume"
+          checked={settings.musicOn}
+          onToggle={(v) => update({ musicOn: v })}
+          value={settings.musicVolume}
+          onValue={(v) => update({ musicVolume: v })}
+        />
+        <ToggleSlider
+          label="Ticker volume"
+          checked={settings.tickOn}
+          onToggle={(v) => update({ tickOn: v })}
+          value={settings.tickVolume}
+          onValue={(v) => update({ tickVolume: v })}
         />
         {!speechSupported && (
           <p className="text-xl text-muted">
@@ -138,21 +159,6 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
             ))}
           </div>
         </fieldset>
-        <Slider
-          label="Host voice volume"
-          value={settings.voiceVolume}
-          onChange={(v) => update({ voiceVolume: v })}
-        />
-        <Slider
-          label="Background music volume"
-          value={settings.musicVolume}
-          onChange={(v) => update({ musicVolume: v })}
-        />
-        <Slider
-          label="Ticker volume"
-          value={settings.tickVolume}
-          onChange={(v) => update({ tickVolume: v })}
-        />
         <div className="flex justify-between pt-2">
           <button className="btn" onClick={() => say('Welcome to Minute to Win It!')}>
             Test host voice
