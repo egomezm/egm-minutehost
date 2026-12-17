@@ -6,8 +6,9 @@ interface Props {
   history: RoundEntry[]
   titleOf: (gameId: string) => string
   round: number
-  onNext: () => void
-  onFinish: () => void
+  /** Without these the board is read-only (the standalone Leaderboard page). */
+  onNext?: () => void
+  onFinish?: () => void
 }
 
 export function Leaderboard({ teams, history, titleOf, round, onNext, onFinish }: Props) {
@@ -18,7 +19,7 @@ export function Leaderboard({ teams, history, titleOf, round, onNext, onFinish }
   return (
     <section aria-labelledby="board-title" className="mx-auto w-full max-w-7xl space-y-5">
       <h1 id="board-title" className="font-display text-5xl font-black">
-        Leaderboard <span className="text-2xl text-muted">after round {round}</span>
+        Leaderboard {round > 0 && <span className="text-2xl text-muted">after round {round}</span>}
       </h1>
       <div
         className="grid gap-4"
@@ -83,14 +84,16 @@ export function Leaderboard({ teams, history, titleOf, round, onNext, onFinish }
           )
         })}
       </div>
-      <div className="flex justify-center gap-6">
-        <button className="btn btn-primary btn-big" onClick={onNext}>
-          Next Game (N) ⏭
-        </button>
-        <button className="btn btn-big" onClick={onFinish}>
-          🏁 Finish game
-        </button>
-      </div>
+      {onNext && onFinish && (
+        <div className="flex justify-center gap-6">
+          <button className="btn btn-primary btn-big" onClick={onNext}>
+            Next Game (N) ⏭
+          </button>
+          <button className="btn btn-big" onClick={onFinish}>
+            🏁 Finish game
+          </button>
+        </div>
+      )}
     </section>
   )
 }

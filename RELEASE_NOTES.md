@@ -3,6 +3,7 @@
 ## 0.2.0
 
 - Optional background music: a seamless 10s up-tempo loop, switching to a suspense/tension loop while the countdown runs.
+- Leaderboard page in the top menu, available at any time.
 - Header shows the logo instead of the title text.
 - Materials and Categories share one browser: search, sort (A–Z, Z–A, most/least used), expand/collapse all, collapsible cards with the usage count in the header and game capsules inside.
 - Leaderboard shows teams side by side with every round, its game and points, and each team's total in the top right.

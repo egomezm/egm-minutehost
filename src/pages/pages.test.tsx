@@ -83,6 +83,14 @@ test('categories page shows all 17 and expands to a play link', async () => {
   )
 })
 
+test('leaderboard page prompts to start when no game is in progress', async () => {
+  renderAt('/leaderboard')
+  expect(await screen.findByRole('link', { name: /start playing/i })).toHaveAttribute(
+    'href',
+    '/play',
+  )
+})
+
 test('shows a retry button when games fail to load', async () => {
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 500 }))
   renderAt('/categories')

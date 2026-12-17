@@ -54,6 +54,7 @@ const links = [
   { to: '/materials', label: 'Materials' },
   { to: '/categories', label: 'Categories' },
   { to: '/play', label: 'Play' },
+  { to: '/leaderboard', label: 'Leaderboard' },
 ]
 
 export function Layout() {

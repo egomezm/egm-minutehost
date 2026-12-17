@@ -4,6 +4,7 @@ import { GamesProvider } from './data/GamesContext'
 import { HostProvider } from './host/HostContext'
 import { Categories } from './pages/Categories'
 import { Home } from './pages/Home'
+import { LeaderboardPage } from './pages/LeaderboardPage'
 import { Materials } from './pages/Materials'
 import { Play } from './pages/Play'
 import { SessionProvider } from './state/SessionContext'
@@ -20,6 +21,7 @@ export default function App() {
                 <Route index element={<Home />} />
                 <Route path="materials" element={<Materials />} />
                 <Route path="categories" element={<Categories />} />
+                <Route path="leaderboard" element={<LeaderboardPage />} />
                 <Route path="play" element={<Play />} />
                 <Route path="*" element={<Home />} />
               </Route>
