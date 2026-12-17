@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink, Outlet } from 'react-router'
 import { useFullscreen } from '../hooks/useFullscreen'
 import { useHotkeys } from '../hooks/useHotkeys'
@@ -8,6 +8,46 @@ import { Footer } from './Footer'
 import { HostBanner } from './HostBanner'
 import { SettingsPanel } from './SettingsPanel'
 import { ThemeSwitcher } from './ThemeSwitcher'
+
+const iconProps = {
+  width: 28,
+  height: 28,
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 2,
+  strokeLinecap: 'round' as const,
+  strokeLinejoin: 'round' as const,
+  'aria-hidden': true,
+}
+
+const SpeakerIcon = () => (
+  <svg {...iconProps}>
+    <path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" />
+    <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+  </svg>
+)
+const MuteIcon = () => (
+  <svg {...iconProps}>
+    <path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" />
+    <path d="m16 9 6 6m0-6-6 6" />
+  </svg>
+)
+const EnterFullscreenIcon = () => (
+  <svg {...iconProps}>
+    <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+  </svg>
+)
+const ExitFullscreenIcon = () => (
+  <svg {...iconProps}>
+    <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />
+  </svg>
+)
+const GearIcon = () => (
+  <span aria-hidden="true" className="text-3xl leading-none">
+    ⚙
+  </span>
+)
 
 const links = [
   { to: '/', label: 'Home' },
@@ -21,6 +61,13 @@ export function Layout() {
   const { settings, update } = useSettings()
   const { say } = useHost()
   const toggleFullscreen = useFullscreen()
+  const [isFullscreen, setIsFullscreen] = useState(() => !!document.fullscreenElement)
+
+  useEffect(() => {
+    const sync = () => setIsFullscreen(!!document.fullscreenElement)
+    document.addEventListener('fullscreenchange', sync)
+    return () => document.removeEventListener('fullscreenchange', sync)
+  }, [])
 
   const toggleMute = () => {
     update({ soundOn: !settings.soundOn })
@@ -50,21 +97,31 @@ export function Layout() {
             </NavLink>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-2">
           <ThemeSwitcher />
           <button
-            className="btn btn-sm"
+            className="btn btn-sm btn-icon"
             onClick={toggleMute}
-            aria-pressed={!settings.soundOn}
-            title="Mute (M)"
+            aria-label={settings.soundOn ? 'Mute sound' : 'Unmute sound'}
+            title={settings.soundOn ? 'Mute (M)' : 'Unmute (M)'}
           >
-            {settings.soundOn ? '🔊 Sound on' : '🔇 Muted'}
+            {settings.soundOn ? <SpeakerIcon /> : <MuteIcon />}
           </button>
-          <button className="btn btn-sm" onClick={toggleFullscreen} title="Fullscreen (F)">
-            ⛶ Fullscreen
+          <button
+            className="btn btn-sm btn-icon"
+            onClick={toggleFullscreen}
+            aria-label={isFullscreen ? 'Exit full screen' : 'Enter full screen'}
+            title={isFullscreen ? 'Exit full screen (F)' : 'Full screen (F)'}
+          >
+            {isFullscreen ? <ExitFullscreenIcon /> : <EnterFullscreenIcon />}
           </button>
-          <button className="btn btn-sm" onClick={() => setSettingsOpen(true)}>
-            ⚙ Settings
+          <button
+            className="btn btn-sm btn-icon"
+            onClick={() => setSettingsOpen(true)}
+            aria-label="Settings"
+            title="Settings"
+          >
+            <GearIcon />
           </button>
         </div>
       </header>
