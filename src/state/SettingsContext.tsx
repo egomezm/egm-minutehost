@@ -26,7 +26,7 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = {
   theme: DEFAULT_THEME,
-  soundOn: true,
+  soundOn: false,
   speechOn: true,
   tickOn: true,
   musicOn: true,

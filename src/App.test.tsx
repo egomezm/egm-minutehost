@@ -29,9 +29,9 @@ test('settings panel opens, toggles sound and closes with Escape', async () => {
     </MemoryRouter>,
   )
   await user.click(screen.getByRole('button', { name: /settings/i }))
-  const sound = screen.getByRole('checkbox', { name: /sound/i })
+  const sound = screen.getByRole('checkbox', { name: /^sounds$/i })
   await user.click(sound)
-  expect(JSON.parse(localStorage.getItem('minutehost_settings')!).soundOn).toBe(false)
+  expect(JSON.parse(localStorage.getItem('minutehost_settings')!).soundOn).toBe(true)
   expect(screen.getByText(/speech is not supported/i)).toBeInTheDocument()
   await user.keyboard('{Escape}')
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
