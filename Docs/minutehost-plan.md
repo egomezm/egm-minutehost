@@ -127,7 +127,7 @@ A static, client-side SPA: React + TypeScript + Vite + Tailwind CSS. No backend.
 - `src/hooks/useCountdown`: timestamp-based 60s timer (performance.now), pause/resume, 3-2-1 intro.
 - `src/audio/`: Web Audio synth (click, nav, start, tick, win, buzzer), created on first user gesture. Nothing stored.
 - `src/speech/`: wrapper over speechSynthesis (feature-detected, voice and volume setting, cancels on skip).
-- `src/themes/`: CSS-variable themes (Neon Game Show default, Arcade, High-Contrast Light) mapped to Tailwind tokens.
+- `src/themes/`: CSS-variable themes (Game Show Blue default, Arcade, High-Contrast Light) mapped to Tailwind tokens.
 - `src/pages/`: Home, Materials, Categories, Play, using React Router. `/play?category=X` filters.
 - Footer shows the version (from package.json), starting 0.1.0.
 

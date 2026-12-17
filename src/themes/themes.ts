@@ -22,18 +22,18 @@ export interface Theme {
 export const THEMES: Theme[] = [
   {
     id: 'neon',
-    name: 'Neon Game Show',
+    name: 'Game Show Blue',
     colors: {
-      bg: '#0b0b1f',
-      surface: '#1a1a42',
+      bg: '#050f45',
+      surface: '#0c2386',
       text: '#ffffff',
-      muted: '#c8c8ee',
-      accent: '#ffd23f',
-      onAccent: '#0b0b1f',
-      accent2: '#00e5ff',
-      danger: '#ff6b87',
-      success: '#3cf08a',
-      border: '#8a8ae6',
+      muted: '#d3e0ff',
+      accent: '#ffa726',
+      onAccent: '#071247',
+      accent2: '#6fd3ff',
+      danger: '#ff7a6b',
+      success: '#4df5a0',
+      border: '#7fb0ff',
     },
   },
   {

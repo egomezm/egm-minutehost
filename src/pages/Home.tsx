@@ -15,10 +15,12 @@ export function Home() {
 
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-8 text-center">
-      <h1 className="font-display text-[6rem] leading-none font-black tracking-tight text-accent">
-        Minute to Win It
-      </h1>
-      <p className="font-display text-5xl font-bold text-accent2">Host</p>
+      <h1 className="sr-only">Minute to Win It Host</h1>
+      <img
+        src={`${import.meta.env.BASE_URL}logo.svg`}
+        alt=""
+        className="h-[18rem] w-[18rem] drop-shadow-[0_0_2rem_rgb(111_211_255_/_0.5)]"
+      />
       <p className="max-w-4xl text-3xl text-muted">
         Your party game host. Pick a challenge, run the 60-second clock, keep score and crown the
         winner, all from one big screen.

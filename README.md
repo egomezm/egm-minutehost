@@ -47,7 +47,7 @@ First E2E run: `npx playwright install chromium`.
 - Game data: `public/m2w-games.json`. Materials are normalized in `src/data/materials.ts`.
 - All sounds are synthesized with Web Audio; the host voice uses `speechSynthesis`.
 - Settings and session are stored in localStorage under `minutehost_*` keys and validated on load.
-- Themes: Neon Game Show (default), Arcade, High-Contrast Light.
+- Themes: Game Show Blue (default), Arcade, High-Contrast Light.
 
 ## Versioning
 

@@ -1,17 +1,17 @@
 @import 'tailwindcss';
 
-/* Defaults = Neon Game Show; src/themes/themes.ts overrides these at runtime. */
+/* Defaults = Game Show Blue; src/themes/themes.ts overrides these at runtime. */
 @theme {
-  --color-bg: #0b0b1f;
-  --color-surface: #1a1a42;
+  --color-bg: #050f45;
+  --color-surface: #0c2386;
   --color-text: #ffffff;
-  --color-muted: #c8c8ee;
-  --color-accent: #ffd23f;
-  --color-on-accent: #0b0b1f;
-  --color-accent2: #00e5ff;
-  --color-danger: #ff6b87;
-  --color-success: #3cf08a;
-  --color-border: #8a8ae6;
+  --color-muted: #d3e0ff;
+  --color-accent: #ffa726;
+  --color-on-accent: #071247;
+  --color-accent2: #6fd3ff;
+  --color-danger: #ff7a6b;
+  --color-success: #4df5a0;
+  --color-border: #7fb0ff;
   --font-display: 'Trebuchet MS', 'Arial Black', system-ui, sans-serif;
 }
 
@@ -82,4 +82,42 @@ body {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Game Show Blue: studio stage look (royal blue, spotlight, chrome titles, orange glow). */
+html[data-theme='neon'] body {
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgb(60 120 255 / 0.55), transparent 70%),
+    radial-gradient(ellipse 90% 40% at 50% 105%, rgb(255 140 30 / 0.35), transparent 70%),
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.035) 0 2px, transparent 2px 64px),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.035) 0 2px, transparent 2px 64px),
+    var(--color-bg);
+  background-attachment: fixed;
+}
+html[data-theme='neon'] .font-display {
+  font-style: italic;
+  letter-spacing: 0.01em;
+  text-shadow:
+    0 0.06em 0 rgb(0 0 0 / 0.55),
+    0 0 0.5em rgb(111 211 255 / 0.35);
+}
+html[data-theme='neon'] h1.font-display {
+  text-transform: uppercase;
+}
+html[data-theme='neon'] .btn {
+  background: linear-gradient(180deg, #1a3fc4, #0a1d74);
+  border-color: var(--color-border);
+  box-shadow: 0 0 0.9rem rgb(111 211 255 / 0.35);
+}
+html[data-theme='neon'] .btn-primary {
+  background: linear-gradient(180deg, #ffc15a, #ff8a00);
+  border-color: #fff3d6;
+  box-shadow:
+    0 0 1.1rem rgb(255 167 38 / 0.65),
+    inset 0 0.1rem 0 rgb(255 255 255 / 0.5);
+}
+html[data-theme='neon'] [role='dialog'],
+html[data-theme='neon'] .bg-surface {
+  background: linear-gradient(180deg, #123bc0, #0a1f78);
+  box-shadow: 0 0 1.5rem rgb(111 211 255 / 0.25);
 }
