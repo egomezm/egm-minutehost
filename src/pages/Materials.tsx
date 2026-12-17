@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
+import { useNavigate } from 'react-router'
 import { GamesGate } from '../components/GamesGate'
 import { useMaterialIndex } from '../data/GamesContext'
 import { searchMaterials } from '../data/materials'
@@ -7,6 +7,7 @@ import type { Game } from '../data/types'
 
 function MaterialGrid({ games }: { games: Game[] }) {
   const index = useMaterialIndex(games)
+  const navigate = useNavigate()
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState<'alpha' | 'used'>('alpha')
   const results = [...searchMaterials(index, query)].sort((a, b) =>
@@ -44,22 +45,23 @@ function MaterialGrid({ games }: { games: Game[] }) {
         </p>
       </div>
       {results.length === 0 && <p className="text-3xl">No materials match “{query}”.</p>}
-      <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+      <ul className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
         {results.map((m) => (
-          <li key={m.key} className="rounded-2xl border-2 border-border bg-surface p-5">
-            <h2 className="font-display text-3xl font-black text-accent">{m.name}</h2>
-            <p className="text-lg text-muted">
+          <li key={m.key} className="rounded-2xl border-2 border-border bg-surface p-4">
+            <h2 className="font-display text-2xl font-black text-accent">{m.name}</h2>
+            <p className="text-base text-muted">
               Used in {m.games.length} {m.games.length === 1 ? 'game' : 'games'}
             </p>
-            <ul className="mt-3 flex flex-wrap gap-2">
+            <ul className="mt-2 flex flex-wrap gap-1.5">
               {m.games.map((g) => (
                 <li key={g.id}>
-                  <Link
-                    to={`/play?game=${encodeURIComponent(g.id)}`}
-                    className="inline-block rounded-full border-2 border-accent2 px-3 py-0.5 text-lg font-bold text-accent2 hover:underline"
+                  <button
+                    type="button"
+                    className="btn chip"
+                    onClick={() => navigate(`/play?game=${encodeURIComponent(g.id)}`)}
                   >
                     {g.title}
-                  </Link>
+                  </button>
                 </li>
               ))}
             </ul>

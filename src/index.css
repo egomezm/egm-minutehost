@@ -63,6 +63,14 @@ body {
   font-size: 1rem;
   border-radius: 0.75rem;
 }
+.chip {
+  border-radius: 9999px;
+  border-color: var(--color-accent2);
+  color: var(--color-accent2);
+  padding: 0.1rem 0.7rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
 .btn-icon {
   width: 3rem;
   height: 3rem;
