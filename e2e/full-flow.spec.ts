@@ -70,7 +70,7 @@ test('host a full party round from the keyboard-friendly UI', async ({ page }) =
     .getByRole('group', { name: 'Result for Team 2' })
     .getByRole('button', { name: /fail/i })
     .click()
-  await page.getByRole('button', { name: 'Show leaderboard' }).click()
+  await page.getByRole('button', { name: 'Score' }).click()
   await expect(page.getByRole('heading', { name: /leaderboard/i })).toBeVisible()
   const column = page.getByRole('article', { name: 'Rockets' })
   await expect(column).toContainText('R1')

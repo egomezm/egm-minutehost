@@ -15,7 +15,7 @@ export function ScoreEntry({
   gameTitle,
   onResult,
   onDone,
-  doneLabel = 'Show leaderboard',
+  doneLabel = 'Score',
 }: Props) {
   const allMarked = teams.every((t) => results[t.id])
   return (
