@@ -89,15 +89,7 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
           onChange={(v) => update({ soundOn: v })}
         />
         <ToggleSlider
-          label="Host voice volume"
-          checked={settings.speechOn && speechSupported}
-          disabled={!speechSupported}
-          onToggle={(v) => update({ speechOn: v })}
-          value={settings.voiceVolume}
-          onValue={(v) => update({ voiceVolume: v })}
-        />
-        <ToggleSlider
-          label="Background music volume"
+          label="Background volume"
           checked={settings.musicOn}
           onToggle={(v) => update({ musicOn: v })}
           value={settings.musicVolume}
@@ -110,6 +102,14 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
           value={settings.tickVolume}
           onValue={(v) => update({ tickVolume: v })}
         />
+        <ToggleSlider
+          label="Host voice volume"
+          checked={settings.speechOn && speechSupported}
+          disabled={!speechSupported}
+          onToggle={(v) => update({ speechOn: v })}
+          value={settings.voiceVolume}
+          onValue={(v) => update({ voiceVolume: v })}
+        />
         {!speechSupported && (
           <p className="text-xl text-muted">
             Speech is not supported in this browser. Host lines show on screen instead.
@@ -117,7 +117,7 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
         )}
         {speechSupported && (
           <label className="flex items-center justify-between gap-6 text-2xl">
-            Voice
+            Host Voice
             <select
               className="max-w-[60%] rounded-lg border-2 border-border bg-bg px-2 py-1 text-xl"
               value={settings.voiceURI ?? ''}
