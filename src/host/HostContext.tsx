@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { ReactNode } from 'react'
 import { useLocation } from 'react-router'
 import { configureAudio, playSound, unlockAudio } from '../audio/audio'
+import { startMusic, stopMusic } from '../audio/music'
 import type { SoundName } from '../audio/sounds'
 import { useSettings } from '../state/SettingsContext'
 import { cancelSpeech, isSpeechSupported, speak } from '../speech/speech'
@@ -27,6 +28,11 @@ export function HostProvider({ children }: { children: ReactNode }) {
     configureAudio({ enabled: settings.soundOn, volume: settings.volume })
     if (!settings.soundOn || !settings.speechOn) cancelSpeech()
   }, [settings.soundOn, settings.volume, settings.speechOn])
+
+  useEffect(() => {
+    if (settings.soundOn && settings.musicOn) startMusic(settings.volume)
+    else stopMusic()
+  }, [settings.soundOn, settings.musicOn, settings.volume])
 
   useEffect(() => {
     if (firstRoute.current) {

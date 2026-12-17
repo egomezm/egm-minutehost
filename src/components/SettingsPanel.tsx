@@ -60,6 +60,11 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
           onChange={(v) => update({ tickOn: v })}
         />
         <Toggle
+          label="Background music (10s loop)"
+          checked={settings.musicOn}
+          onChange={(v) => update({ musicOn: v })}
+        />
+        <Toggle
           label="Host speech"
           checked={settings.speechOn && speechSupported}
           onChange={(v) => update({ speechOn: v })}

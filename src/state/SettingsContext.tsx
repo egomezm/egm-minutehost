@@ -14,6 +14,7 @@ export interface Settings {
   soundOn: boolean
   speechOn: boolean
   tickOn: boolean
+  musicOn: boolean
   voiceURI: string | null
   volume: number
   turnMode: TurnMode
@@ -25,6 +26,7 @@ export const DEFAULT_SETTINGS: Settings = {
   soundOn: true,
   speechOn: true,
   tickOn: false,
+  musicOn: false,
   voiceURI: null,
   volume: 0.8,
   turnMode: 'turns',
@@ -41,6 +43,7 @@ export function validateSettings(value: unknown): Settings {
     soundOn: bool(v.soundOn, d.soundOn),
     speechOn: bool(v.speechOn, d.speechOn),
     tickOn: bool(v.tickOn, d.tickOn),
+    musicOn: bool(v.musicOn, d.musicOn),
     voiceURI: typeof v.voiceURI === 'string' ? v.voiceURI : null,
     volume: typeof v.volume === 'number' && v.volume >= 0 && v.volume <= 1 ? v.volume : d.volume,
     turnMode: v.turnMode === 'simultaneous' ? 'simultaneous' : 'turns',

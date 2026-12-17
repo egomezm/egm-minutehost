@@ -7,6 +7,10 @@ let ctx: AudioContext | null = null
 let enabled = true
 let volume = 0.8
 
+export function getAudioContext(): AudioContext | null {
+  return getContext()
+}
+
 function getContext(): AudioContext | null {
   if (ctx) return ctx
   const Ctor: AudioContextCtor | undefined =

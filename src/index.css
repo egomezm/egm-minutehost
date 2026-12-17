@@ -87,6 +87,19 @@ body {
   font-size: 2.25rem;
 }
 
+/* One soft glow beat per second; the element is re-keyed each second so it lines up with the count. */
+.ring-pulse {
+  animation: ring-pulse 1s ease-out;
+}
+@keyframes ring-pulse {
+  from {
+    filter: drop-shadow(0 0 1.4rem color-mix(in srgb, var(--pulse-color) 75%, transparent));
+  }
+  to {
+    filter: drop-shadow(0 0 0.15rem color-mix(in srgb, var(--pulse-color) 15%, transparent));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

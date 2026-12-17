@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import type { CountdownPhase } from '../hooks/useCountdown'
 import { useHost } from '../host/HostContext'
 
@@ -58,27 +58,33 @@ export function TimerView(props: Props) {
         </p>
       ) : (
         <div className="relative" style={{ width: 'min(62vh, 80vw)', height: 'min(62vh, 80vw)' }}>
-          <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90" aria-hidden="true">
-            <circle
-              cx="50"
-              cy="50"
-              r={RADIUS}
-              fill="none"
-              stroke="var(--color-surface)"
-              strokeWidth="6"
-            />
-            <circle
-              cx="50"
-              cy="50"
-              r={RADIUS}
-              fill="none"
-              stroke={ringColor}
-              strokeWidth="6"
-              strokeLinecap="round"
-              strokeDasharray={CIRCUMFERENCE}
-              strokeDashoffset={CIRCUMFERENCE * (1 - progress)}
-            />
-          </svg>
+          <div
+            key={phase === 'running' ? seconds : 'still'}
+            className={`h-full w-full ${phase === 'running' ? 'ring-pulse' : ''}`}
+            style={{ '--pulse-color': ringColor } as CSSProperties}
+          >
+            <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90" aria-hidden="true">
+              <circle
+                cx="50"
+                cy="50"
+                r={RADIUS}
+                fill="none"
+                stroke="var(--color-surface)"
+                strokeWidth="6"
+              />
+              <circle
+                cx="50"
+                cy="50"
+                r={RADIUS}
+                fill="none"
+                stroke={ringColor}
+                strokeWidth="6"
+                strokeLinecap="round"
+                strokeDasharray={CIRCUMFERENCE}
+                strokeDashoffset={CIRCUMFERENCE * (1 - progress)}
+              />
+            </svg>
+          </div>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
             <span
               role="timer"
