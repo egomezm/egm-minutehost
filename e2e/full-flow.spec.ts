@@ -27,7 +27,9 @@ test('host a full party round from the keyboard-friendly UI', async ({ page }) =
   await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveCount(17)
 
   // Theme persists across reloads
+  await page.getByRole('button', { name: 'Settings' }).click()
   await page.getByLabel('Theme').selectOption('arcade')
+  await page.getByRole('button', { name: 'Close' }).click()
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'arcade')
 

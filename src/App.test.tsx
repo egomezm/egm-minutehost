@@ -17,6 +17,7 @@ test('navigation and theme switching work', async () => {
   )
   await user.click(within(screen.getByRole('navigation')).getByRole('link', { name: 'Materials' }))
   expect(screen.getByRole('heading', { name: 'Materials' })).toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: /settings/i }))
   await user.selectOptions(screen.getByLabelText('Theme'), 'light')
   expect(document.documentElement.dataset.theme).toBe('light')
 })

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { ThemeSwitcher } from './ThemeSwitcher'
 import { useHost } from '../host/HostContext'
 import { CALLOUT_OPTIONS, DEFAULT_SETTINGS, useSettings } from '../state/SettingsContext'
 import { getSpeechStatus, getVoices, subscribeSpeechStatus } from '../speech/speech'
@@ -85,6 +86,7 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
         <h2 id="settings-title" className="font-display text-4xl font-black text-accent">
           Settings
         </h2>
+        <ThemeSwitcher />
         <Toggle
           label="Sounds"
           checked={settings.soundOn}

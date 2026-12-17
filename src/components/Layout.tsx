@@ -7,7 +7,6 @@ import { useSettings } from '../state/SettingsContext'
 import { Footer } from './Footer'
 import { HostBanner } from './HostBanner'
 import { SettingsPanel } from './SettingsPanel'
-import { ThemeSwitcher } from './ThemeSwitcher'
 
 const iconProps = {
   width: 28,
@@ -105,9 +104,6 @@ export function Layout() {
             </NavLink>
           ))}
         </nav>
-        <div className="mr-[10.5rem] ml-auto flex items-center gap-2 sm:mr-0">
-          <ThemeSwitcher />
-        </div>
       </header>
       <div className="fixed top-2 right-2 z-40 sm:right-4 flex items-center gap-2">
         <button
