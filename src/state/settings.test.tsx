@@ -18,8 +18,8 @@ describe('validateSettings', () => {
   })
 
   it('defaults callouts and drops invalid ones', () => {
-    expect(validateSettings({}).callouts).toEqual([50, 40, 30, 20, 10, 5, 4, 3, 2, 1])
-    expect(validateSettings({ callouts: [30, 7, 'x', 10] }).callouts).toEqual([30, 10])
+    expect(validateSettings({}).callouts).toEqual([30, 15, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1])
+    expect(validateSettings({ callouts: [30, 12, 'x', 10] }).callouts).toEqual([30, 10])
     expect(validateSettings({ callouts: [] }).callouts).toEqual([])
   })
 

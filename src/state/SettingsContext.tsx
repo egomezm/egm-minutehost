@@ -4,8 +4,8 @@ import { DEFAULT_THEME, applyTheme, isThemeId } from '../themes/themes'
 import type { ThemeId } from '../themes/themes'
 import { readStored, writeStored } from './storage'
 
-export const CALLOUT_OPTIONS = [55, 50, 45, 40, 35, 30, 25, 20, 15, 10, 5, 4, 3, 2, 1]
-export const DEFAULT_CALLOUTS = [50, 40, 30, 20, 10, 5, 4, 3, 2, 1]
+export const CALLOUT_OPTIONS = [55, 50, 45, 40, 35, 30, 25, 20, 15, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
+export const DEFAULT_CALLOUTS = [30, 15, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
 
 export type TurnMode = 'turns' | 'simultaneous'
 
