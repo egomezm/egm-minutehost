@@ -45,7 +45,7 @@ function MaterialGrid({ games }: { games: Game[] }) {
         </p>
       </div>
       {results.length === 0 && <p className="text-3xl">No materials match “{query}”.</p>}
-      <ul className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {results.map((m) => (
           <li key={m.key} className="rounded-2xl border-2 border-border bg-surface p-4">
             <h2 className="font-display text-2xl font-black text-accent">{m.name}</h2>
