@@ -9,9 +9,18 @@ interface Props {
   /** Without these the board is read-only (the standalone Leaderboard page). */
   onNext?: () => void
   onFinish?: () => void
+  nextLabel?: string
 }
 
-export function Leaderboard({ teams, history, titleOf, round, onNext, onFinish }: Props) {
+export function Leaderboard({
+  teams,
+  history,
+  titleOf,
+  round,
+  onNext,
+  onFinish,
+  nextLabel,
+}: Props) {
   const ranked = rankTeams(teams)
   const rounds = [...history].sort((a, b) => a.round - b.round)
   const columns = Math.min(ranked.length, 4)
@@ -25,7 +34,7 @@ export function Leaderboard({ teams, history, titleOf, round, onNext, onFinish }
         </h1>
         {onNext && (
           <button className="btn btn-primary" onClick={onNext}>
-            Next Round (N) ⏭
+            {nextLabel ?? 'Next Round (N) ⏭'}
           </button>
         )}
       </div>

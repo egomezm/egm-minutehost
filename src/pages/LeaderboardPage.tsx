@@ -1,11 +1,12 @@
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { GamesGate } from '../components/GamesGate'
 import { Leaderboard } from '../components/Leaderboard'
 import { useSession } from '../state/SessionContext'
 import type { Game } from '../data/types'
 
 function Board({ games }: { games: Game[] }) {
-  const { session } = useSession()
+  const { session, dispatch } = useSession()
+  const navigate = useNavigate()
   if (session.phase === 'setup') {
     return (
       <section className="mx-auto w-full max-w-3xl space-y-6 text-center">
@@ -18,12 +19,20 @@ function Board({ games }: { games: Game[] }) {
     )
   }
   const scored = Math.max(0, ...session.history.map((h) => h.round))
+  // Once the current round has been scored, continuing means moving on to a new game.
+  const roundScored = Object.keys(session.results).length > 0
+  const next = () => {
+    if (session.phase === 'playing' && roundScored) dispatch({ type: 'nextRound' })
+    navigate('/play')
+  }
   return (
     <Leaderboard
       teams={session.teams}
       history={session.history}
       titleOf={(id) => games.find((g) => g.id === id)?.title ?? id}
       round={scored}
+      onNext={session.phase === 'playing' ? next : undefined}
+      nextLabel={roundScored ? 'Next Game ⏭' : 'Continue ▶'}
     />
   )
 }
