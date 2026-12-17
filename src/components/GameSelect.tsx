@@ -9,8 +9,8 @@ const SORTS: { value: SortMode; label: string }[] = [
   { value: 'default', label: 'Default order' },
   { value: 'alpha-asc', label: 'A–Z' },
   { value: 'alpha-desc', label: 'Z–A' },
-  { value: 'used-desc', label: 'Played first' },
-  { value: 'used-asc', label: 'Not played first' },
+  { value: 'used-desc', label: 'More materials first' },
+  { value: 'used-asc', label: 'Fewer materials first' },
   { value: 'diff-asc', label: 'Easiest first' },
   { value: 'diff-desc', label: 'Hardest first' },
 ]
@@ -43,7 +43,7 @@ export function GameSelect({
   const [sort, setSort] = useState<SortMode>('default')
   const sorted = useMemo(() => {
     const alpha = (a: Game, b: Game) => a.title.localeCompare(b.title)
-    const used = (g: Game) => (playedIds.includes(g.id) ? 1 : 0)
+    const used = (g: Game) => g.materials.length
     const by: Record<SortMode, ((a: Game, b: Game) => number) | null> = {
       default: null,
       'alpha-asc': alpha,
@@ -55,7 +55,7 @@ export function GameSelect({
     }
     const cmp = by[sort]
     return cmp ? [...games].sort(cmp) : games
-  }, [games, sort, playedIds])
+  }, [games, sort])
 
   return (
     <section aria-labelledby="select-title" className="flex min-h-0 flex-1 flex-col gap-4">
