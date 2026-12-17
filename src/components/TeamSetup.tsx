@@ -33,7 +33,7 @@ export function TeamSetup({ onStart }: { onStart: () => void }) {
             className="flex items-center gap-3 rounded-2xl border-2 bg-surface p-3"
             style={{ borderColor: team.color }}
           >
-            <label className="flex flex-1 items-center gap-3 text-xl font-bold">
+            <label className="flex min-w-0 flex-1 items-center gap-3 text-xl font-bold">
               <span className="sr-only">Team {i + 1} name</span>
               <span aria-hidden="true" className="text-3xl">
                 {i + 1}
@@ -59,7 +59,7 @@ export function TeamSetup({ onStart }: { onStart: () => void }) {
         ))}
       </ul>
 
-      <div className="flex flex-wrap items-center justify-between gap-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 sm:gap-6">
         <button
           className="btn"
           disabled={session.teams.length >= MAX_TEAMS}
@@ -68,12 +68,12 @@ export function TeamSetup({ onStart }: { onStart: () => void }) {
           ＋ Add team ({session.teams.length}/{MAX_TEAMS})
         </button>
 
-        <fieldset className="flex items-center gap-3">
+        <fieldset className="flex w-full items-stretch gap-3 sm:w-auto">
           <legend className="sr-only">Play mode</legend>
           {MODES.map((m) => (
             <label
               key={m.value}
-              className={`cursor-pointer rounded-2xl border-2 px-4 py-2 text-xl font-bold ${
+              className={`flex-1 cursor-pointer rounded-2xl border-2 px-4 py-2 text-xl font-bold ${
                 settings.turnMode === m.value
                   ? 'border-accent bg-accent text-on-accent'
                   : 'border-border bg-surface'

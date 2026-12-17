@@ -58,20 +58,20 @@ export function GameSelect({
   }, [games, sort])
 
   return (
-    <section aria-labelledby="select-title" className="flex min-h-0 flex-1 flex-col gap-4">
+    <section aria-labelledby="select-title" className="flex flex-col gap-4 lg:min-h-0 lg:flex-1">
       <h1 id="select-title" className="font-display text-6xl font-black">
         Pick the next challenge
       </h1>
-      <div className="flex flex-wrap items-center gap-6">
-        <button className="btn btn-primary btn-big" onClick={onRandom}>
-          🎲 Random game <span className="text-xl font-normal">(Space)</span>
+      <div className="flex flex-wrap items-center gap-3 sm:gap-6">
+        <button className="btn btn-primary btn-big w-full sm:w-auto" onClick={onRandom}>
+          🎲 Random game <span className="hidden text-xl font-normal sm:inline">(Space)</span>
         </button>
-        <label className="flex items-center gap-3 text-2xl font-bold">
+        <label className="flex w-full items-center justify-between gap-3 text-xl font-bold sm:w-auto sm:text-2xl">
           Category
           <select
             value={category ?? ''}
             onChange={(e) => onCategoryChange(e.target.value || null)}
-            className="rounded-lg border-2 border-border bg-surface px-3 py-1 text-2xl"
+            className="min-w-0 rounded-lg border-2 border-border bg-surface px-3 py-1 text-xl sm:text-2xl"
           >
             <option value="">All categories</option>
             {categories.map((c) => (
@@ -81,12 +81,12 @@ export function GameSelect({
             ))}
           </select>
         </label>
-        <label className="flex items-center gap-3 text-2xl font-bold">
+        <label className="flex w-full items-center justify-between gap-3 text-xl font-bold sm:w-auto sm:text-2xl">
           Sort
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as SortMode)}
-            className="rounded-lg border-2 border-border bg-surface px-3 py-1 text-2xl"
+            className="min-w-0 rounded-lg border-2 border-border bg-surface px-3 py-1 text-xl sm:text-2xl"
           >
             {SORTS.map((o) => (
               <option key={o.value} value={o.value}>
@@ -97,7 +97,7 @@ export function GameSelect({
         </label>
         <p className="text-2xl text-muted">{games.length} games</p>
       </div>
-      <ul className="grid min-h-0 flex-1 grid-cols-1 content-start gap-3 overflow-y-auto md:grid-cols-2 xl:grid-cols-3">
+      <ul className="grid grid-cols-1 content-start gap-3 md:grid-cols-2 lg:min-h-0 lg:flex-1 lg:overflow-y-auto xl:grid-cols-3">
         {sorted.map((g) => (
           <li key={g.id}>
             <button

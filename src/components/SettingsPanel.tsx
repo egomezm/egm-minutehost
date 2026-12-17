@@ -26,7 +26,7 @@ function ToggleSlider(props: {
   onValue: (v: number) => void
 }) {
   return (
-    <div className="flex items-center gap-4 text-2xl">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xl sm:flex-nowrap sm:text-2xl">
       <input
         type="checkbox"
         aria-label={`${props.label} on`}
@@ -42,11 +42,13 @@ function ToggleSlider(props: {
         min={0}
         max={1}
         step={0.05}
-        className="w-1/2 accent-[var(--color-accent)]"
+        className="order-3 w-full accent-[var(--color-accent)] sm:order-none sm:w-1/2"
         value={props.value}
         onChange={(e) => props.onValue(Number(e.target.value))}
       />
-      <span className="w-16 text-right tabular-nums">{Math.round(props.value * 100)}%</span>
+      <span className="order-2 w-16 text-right tabular-nums sm:order-none">
+        {Math.round(props.value * 100)}%
+      </span>
     </div>
   )
 }
@@ -73,12 +75,12 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
   }, [speechSupported])
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 sm:p-6">
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="settings-title"
-        className="max-h-[92vh] w-full max-w-3xl space-y-5 overflow-y-auto rounded-3xl border-4 border-border bg-surface p-8"
+        className="max-h-[92vh] w-full max-w-3xl space-y-4 overflow-y-auto rounded-3xl border-4 border-border bg-surface p-5 sm:space-y-5 sm:p-8"
       >
         <h2 id="settings-title" className="font-display text-4xl font-black text-accent">
           Settings
@@ -116,10 +118,10 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
           </p>
         )}
         {speechSupported && (
-          <label className="flex items-center justify-between gap-6 text-2xl">
+          <label className="flex items-center justify-between gap-3 text-xl sm:gap-6 sm:text-2xl">
             Host Voice
             <select
-              className="max-w-[60%] rounded-lg border-2 border-border bg-bg px-2 py-1 text-xl"
+              className="min-w-0 max-w-[60%] rounded-lg border-2 border-border bg-bg px-2 py-1 text-xl"
               value={settings.voiceURI ?? ''}
               onChange={(e) => update({ voiceURI: e.target.value || null })}
             >
@@ -163,7 +165,7 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
             ),
           )}
         </fieldset>
-        <div className="flex justify-between pt-2">
+        <div className="flex flex-wrap justify-between gap-3 pt-2">
           <div className="flex gap-3">
             <button className="btn" onClick={() => say('Welcome to Minute to Win It!')}>
               Test host voice

@@ -5,7 +5,7 @@ export function ThemeSwitcher() {
   const { settings, update } = useSettings()
   return (
     <label className="flex items-center gap-2 text-base font-bold">
-      Theme
+      <span className="sr-only sm:not-sr-only">Theme</span>
       <select
         className="rounded-lg border-2 border-border bg-surface px-2 py-0.5 text-base"
         value={settings.theme}

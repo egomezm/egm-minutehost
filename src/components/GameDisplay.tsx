@@ -22,12 +22,12 @@ export function GameDisplay({ game, onStartTimer, onChange }: Props) {
     say(`How to play. ${game.instructions.map((t, i) => `Step ${i + 1}. ${t}`).join(' ')}`)
   const tags = [game.difficulty, ...game.category.filter((c) => c !== game.difficulty)]
   return (
-    <section aria-labelledby="game-title" className="flex min-h-0 flex-1 flex-col gap-3">
-      <div className="flex items-start justify-between gap-6">
+    <section aria-labelledby="game-title" className="flex flex-col gap-3 lg:min-h-0 lg:flex-1">
+      <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-6">
         <div>
           <h1
             id="game-title"
-            className="font-display font-black text-accent"
+            className="fit-title font-display font-black text-accent"
             style={{ fontSize: 'min(8vh, 5.5rem)', lineHeight: 1.05 }}
           >
             {game.title}
@@ -39,10 +39,12 @@ export function GameDisplay({ game, onStartTimer, onChange }: Props) {
         </button>
       </div>
 
-      <p style={{ fontSize: 'min(4vh, 2.75rem)', lineHeight: 1.2 }}>{game.description}</p>
+      <p className="fit-desc" style={{ fontSize: 'min(4vh, 2.75rem)', lineHeight: 1.2 }}>
+        {game.description}
+      </p>
 
-      <div className="grid min-h-0 flex-1 grid-cols-1 grid-rows-[minmax(0,1fr)] gap-5 lg:grid-cols-[1fr_2fr]">
-        <div className="min-h-0 overflow-y-auto rounded-2xl border-2 border-border bg-surface p-4">
+      <div className="grid grid-cols-1 gap-4 lg:min-h-0 lg:flex-1 lg:grid-cols-[1fr_2fr] lg:grid-rows-[minmax(0,1fr)] lg:gap-5">
+        <div className="rounded-2xl border-2 border-border bg-surface p-4 lg:min-h-0 lg:overflow-y-auto">
           <div className="mb-1 flex items-center justify-between gap-3">
             <h2 className="font-display text-2xl font-black text-accent2">You need</h2>
             <button
@@ -54,16 +56,18 @@ export function GameDisplay({ game, onStartTimer, onChange }: Props) {
             </button>
           </div>
           {game.materials.length === 0 ? (
-            <p style={panelText}>Nothing! Just you.</p>
+            <p className="fit-text" style={panelText}>
+              Nothing! Just you.
+            </p>
           ) : (
-            <ul className="list-inside list-disc space-y-1" style={panelText}>
+            <ul className="fit-text list-inside list-disc space-y-1" style={panelText}>
               {game.materials.map((m) => (
                 <li key={m}>{m}</li>
               ))}
             </ul>
           )}
         </div>
-        <div className="min-h-0 overflow-y-auto rounded-2xl border-2 border-border bg-surface p-4">
+        <div className="rounded-2xl border-2 border-border bg-surface p-4 lg:min-h-0 lg:overflow-y-auto">
           <div className="mb-1 flex items-center justify-between gap-3">
             <h2 className="font-display text-2xl font-black text-accent2">How to play</h2>
             <button
@@ -74,7 +78,7 @@ export function GameDisplay({ game, onStartTimer, onChange }: Props) {
               🎙️ Read
             </button>
           </div>
-          <ol className="list-inside list-decimal space-y-1" style={panelText}>
+          <ol className="fit-text list-inside list-decimal space-y-1" style={panelText}>
             {game.instructions.map((step, i) => (
               <li key={i}>{step}</li>
             ))}
@@ -82,9 +86,9 @@ export function GameDisplay({ game, onStartTimer, onChange }: Props) {
         </div>
       </div>
 
-      <div className="flex justify-center">
+      <div className="sticky bottom-0 -mx-4 flex justify-center bg-bg/90 px-4 py-2 sm:static sm:mx-0 sm:bg-transparent sm:p-0">
         <button className="btn btn-primary btn-big" onClick={onStartTimer}>
-          ⏱ Start Timer <span className="text-xl font-normal">(Space)</span>
+          ⏱ Start Timer <span className="hidden text-xl font-normal sm:inline">(Space)</span>
         </button>
       </div>
     </section>

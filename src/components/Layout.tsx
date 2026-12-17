@@ -78,18 +78,25 @@ export function Layout() {
 
   return (
     <div className="flex h-dvh flex-col">
-      <header className="flex items-center justify-between gap-4 border-b-2 border-border py-2 pr-[11.5rem] pl-6">
+      <header className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b-2 border-border px-3 py-2 sm:flex-nowrap sm:justify-between sm:gap-4 sm:pr-[11.5rem] sm:pl-6">
         <Link to="/" aria-label="Minute to Win It – Host, home" className="shrink-0">
-          <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="" className="h-12 w-12" />
+          <img
+            src={`${import.meta.env.BASE_URL}logo.svg`}
+            alt=""
+            className="h-10 w-10 sm:h-12 sm:w-12"
+          />
         </Link>
-        <nav aria-label="Main" className="flex gap-2">
+        <nav
+          aria-label="Main"
+          className="order-3 -mx-1 flex w-full gap-1 overflow-x-auto px-1 whitespace-nowrap sm:order-none sm:mx-0 sm:w-auto sm:gap-2 sm:overflow-visible sm:px-0"
+        >
           {links.map((l) => (
             <NavLink
               key={l.to}
               to={l.to}
               end={l.to === '/'}
               className={({ isActive }) =>
-                `rounded-lg px-3 py-0.5 text-lg font-bold underline-offset-8 hover:underline ${
+                `rounded-lg px-3 py-1 text-lg font-bold underline-offset-8 hover:underline ${
                   isActive ? 'bg-accent text-on-accent' : ''
                 }`
               }
@@ -98,11 +105,11 @@ export function Layout() {
             </NavLink>
           ))}
         </nav>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="mr-[10.5rem] ml-auto flex items-center gap-2 sm:mr-0">
           <ThemeSwitcher />
         </div>
       </header>
-      <div className="fixed top-2 right-4 z-40 flex items-center gap-2">
+      <div className="fixed top-2 right-2 z-40 sm:right-4 flex items-center gap-2">
         <button
           className="btn btn-sm btn-icon"
           onClick={toggleMute}
@@ -128,7 +135,7 @@ export function Layout() {
           <GearIcon />
         </button>
       </div>
-      <main className="flex min-h-0 flex-1 flex-col overflow-y-auto px-8 py-4">
+      <main className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-3 sm:px-8 sm:py-4">
         <Outlet />
       </main>
       <HostBanner />

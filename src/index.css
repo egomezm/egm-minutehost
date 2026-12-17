@@ -20,6 +20,30 @@ html {
   font-size: clamp(16px, 1.25vw, 40px);
 }
 
+/* Phones: shrink the rem scale so everything (type, buttons, spacing) fits a narrow screen. */
+@media (max-width: 639px) {
+  html {
+    font-size: 14px;
+  }
+  h1.font-display {
+    font-size: 2.25rem !important;
+    line-height: 1.05 !important;
+  }
+  .btn-big {
+    padding: 0.5rem 1.25rem;
+    font-size: 1.5rem;
+  }
+  .fit-title {
+    font-size: 2.5rem !important;
+  }
+  .fit-desc {
+    font-size: 1.25rem !important;
+  }
+  .fit-text {
+    font-size: 1.1rem !important;
+  }
+}
+
 body {
   background: var(--color-bg);
   color: var(--color-text);

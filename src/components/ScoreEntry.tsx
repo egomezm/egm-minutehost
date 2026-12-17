@@ -39,7 +39,7 @@ export function ScoreEntry({
                   data-silent
                   aria-pressed={results[t.id] === r}
                   onClick={() => onResult(t.id, r)}
-                  className={`btn !px-8 !text-3xl ${r === 'pass' ? 'btn-pass' : 'btn-fail'}`}
+                  className={`btn !px-5 !text-2xl sm:!px-8 sm:!text-3xl ${r === 'pass' ? 'btn-pass' : 'btn-fail'}`}
                 >
                   {r === 'pass' ? '✔ Pass' : '✘ Fail'}
                 </button>

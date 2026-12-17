@@ -8,7 +8,7 @@ export function HostBanner() {
       aria-live="polite"
       className={
         line
-          ? 'border-t-2 border-border bg-surface px-8 py-1 text-center text-2xl font-bold'
+          ? 'border-t-2 border-border bg-surface px-4 py-1 text-center text-lg sm:px-8 sm:text-2xl font-bold'
           : 'sr-only'
       }
     >

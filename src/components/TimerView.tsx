@@ -29,12 +29,14 @@ export function TimerView(props: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-30 flex flex-col items-center justify-between bg-bg px-8 py-6"
+      className="fixed inset-0 z-30 flex flex-col items-center justify-between bg-bg px-4 pt-14 pb-4 sm:px-8 sm:py-6"
       data-testid="timer-view"
     >
-      <div className="px-44 text-center">
-        <p className="font-display text-5xl font-black text-accent">{props.gameTitle}</p>
-        {props.teamLabel && <p className="text-3xl text-muted">{props.teamLabel}</p>}
+      <div className="text-center sm:px-44">
+        <p className="font-display text-3xl font-black text-accent sm:text-5xl">
+          {props.gameTitle}
+        </p>
+        {props.teamLabel && <p className="text-xl text-muted sm:text-3xl">{props.teamLabel}</p>}
       </div>
 
       {phase === 'intro' ? (
@@ -104,18 +106,22 @@ export function TimerView(props: Props) {
       )}
 
       <div className="flex flex-col items-center gap-4">
-        <p aria-hidden="true" className="min-h-[2.5rem] text-3xl font-bold text-muted">
+        <p
+          aria-hidden="true"
+          className="min-h-[2.5rem] text-center text-xl font-bold text-muted sm:text-3xl"
+        >
           {line && `🎙️ ${line}`}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4">
           {!finished && (
             <button className="btn" onClick={props.onTogglePause} disabled={phase === 'intro'}>
-              {phase === 'paused' ? '▶ Resume (Space)' : '⏸ Pause (Space)'}
+              {phase === 'paused' ? '▶ Resume' : '⏸ Pause'}{' '}
+              <span className="hidden sm:inline">(Space)</span>
             </button>
           )}
           {!finished && (
             <button className="btn" onClick={props.onRestart}>
-              ↺ Restart (R)
+              ↺ Restart <span className="hidden sm:inline">(R)</span>
             </button>
           )}
           <button

@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { rankTeams } from '../state/session'
 import type { RoundEntry, Team } from '../state/session'
 
@@ -39,8 +40,8 @@ export function Leaderboard({
         )}
       </div>
       <div
-        className="grid gap-4"
-        style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
+        className="grid grid-cols-1 gap-4 md:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))]"
+        style={{ '--cols': columns } as CSSProperties}
       >
         {ranked.map((t, i) => {
           const place = ranked.findIndex((r) => r.score === t.score) + 1
