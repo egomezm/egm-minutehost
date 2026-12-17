@@ -77,7 +77,7 @@ export function Layout() {
 
   return (
     <div className="flex h-dvh flex-col">
-      <header className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b-2 border-border px-3 py-2 sm:flex-nowrap sm:justify-between sm:gap-4 sm:pr-[11.5rem] sm:pl-6">
+      <header className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b-2 border-border px-3 py-2 sm:flex-nowrap sm:justify-start sm:gap-4 sm:pr-[11.5rem] sm:pl-6">
         <Link to="/" aria-label="Minute to Win It – Host, home" className="shrink-0">
           <img
             src={`${import.meta.env.BASE_URL}logo.svg`}
