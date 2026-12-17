@@ -12,6 +12,7 @@ import { TimerView } from '../components/TimerView'
 import { filterByCategory, getCategories, pickRandomGame } from '../data/games'
 import type { Game } from '../data/types'
 import { useCountdown } from '../hooks/useCountdown'
+import { tickSlot } from '../hooks/tickSchedule'
 import { useHotkeys } from '../hooks/useHotkeys'
 import { useHost } from '../host/HostContext'
 import { useSession } from '../state/SessionContext'
@@ -46,7 +47,6 @@ function PlayArea({ games }: { games: Game[] }) {
       say('Go!')
     },
     onSecond: (s) => {
-      if (settings.tickOn) play('tick')
       if (settings.callouts.includes(s)) say(s <= 10 ? String(s) : `${s} seconds left`)
     },
     onFinish: () => {
@@ -54,6 +54,19 @@ function PlayArea({ games }: { games: Game[] }) {
       say("Time's up!")
     },
   })
+
+  const lastTickSlot = useRef<number | null>(null)
+  useEffect(() => {
+    if (countdown.phase !== 'running') {
+      lastTickSlot.current = null
+      return
+    }
+    const slot = tickSlot(countdown.remainingMs)
+    if (lastTickSlot.current !== null && slot < lastTickSlot.current && settings.tickOn) {
+      play('tick')
+    }
+    lastTickSlot.current = slot
+  }, [countdown.phase, countdown.remainingMs, settings.tickOn, play])
 
   const choose = (game: Game) => {
     countdown.reset()

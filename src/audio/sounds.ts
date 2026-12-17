@@ -37,8 +37,13 @@ export const SOUNDS: Record<SoundName, Note[]> = {
     { at: 0.3, duration: 0.15, freq: 784, type: 'triangle', gain: 0.3 },
     { at: 0.45, duration: 0.5, freq: 1047, type: 'triangle', gain: 0.3 },
   ],
-  buzzer: [
-    { at: 0, duration: 1.2, freq: 110, type: 'sawtooth', gain: 0.5 },
-    { at: 0, duration: 1.2, freq: 116, type: 'square', gain: 0.35 },
-  ],
+  // Classic game-show time's-up buzz: three harsh, slightly detuned bursts.
+  buzzer: [0, 0.55, 1.1].flatMap((at, i) => {
+    const duration = i === 2 ? 0.9 : 0.42
+    return [
+      { at, duration, freq: 196, type: 'sawtooth' as const, gain: 0.45 },
+      { at, duration, freq: 200, type: 'square' as const, gain: 0.3 },
+      { at, duration, freq: 392, type: 'square' as const, gain: 0.12 },
+    ]
+  }),
 }
