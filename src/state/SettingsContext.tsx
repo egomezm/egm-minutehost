@@ -34,7 +34,7 @@ export const DEFAULT_SETTINGS: Settings = {
   voiceVolume: 1,
   musicVolume: 0.25,
   tickVolume: 0.5,
-  turnMode: 'turns',
+  turnMode: 'simultaneous',
   callouts: DEFAULT_CALLOUTS,
 }
 
@@ -55,7 +55,7 @@ export function validateSettings(value: unknown): Settings {
     voiceVolume: level(v.voiceVolume, d.voiceVolume),
     musicVolume: level(v.musicVolume, d.musicVolume),
     tickVolume: level(v.tickVolume, d.tickVolume),
-    turnMode: v.turnMode === 'simultaneous' ? 'simultaneous' : 'turns',
+    turnMode: v.turnMode === 'turns' ? 'turns' : 'simultaneous',
     callouts: Array.isArray(v.callouts)
       ? CALLOUT_OPTIONS.filter((n) => (v.callouts as unknown[]).includes(n))
       : d.callouts,

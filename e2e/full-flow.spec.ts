@@ -66,13 +66,10 @@ test('host a full party round from the keyboard-friendly UI', async ({ page }) =
     .getByRole('group', { name: 'Result for Rockets' })
     .getByRole('button', { name: /pass/i })
     .click()
-
-  // Turns mode: the next team plays the same game with a fresh timer
-  await page.getByRole('button', { name: /^Next:/ }).click()
-  await page.getByRole('button', { name: /start timer/i }).click()
-  await page.clock.runFor(70_000)
-  await page.getByRole('button', { name: /^Score / }).click()
-  await page.getByRole('button', { name: /pass/i }).click()
+  await page
+    .getByRole('group', { name: 'Result for Team 2' })
+    .getByRole('button', { name: /fail/i })
+    .click()
   await page.getByRole('button', { name: 'Show leaderboard' }).click()
   await expect(page.getByRole('heading', { name: /leaderboard/i })).toBeVisible()
   const column = page.getByRole('article', { name: 'Rockets' })

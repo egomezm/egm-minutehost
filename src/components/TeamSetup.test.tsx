@@ -26,7 +26,7 @@ test('team setup: add/remove limits, mode toggle and persistence', async () => {
   expect(screen.getAllByRole('textbox')).toHaveLength(8)
   expect(screen.getByRole('button', { name: /add team/i })).toBeDisabled()
 
-  await user.click(screen.getByRole('radio', { name: /simultaneous/i }))
+  await user.click(screen.getByRole('radio', { name: /turns/i }))
   const first = screen.getAllByRole('textbox')[0]
   await user.clear(first)
   await user.type(first, 'Rockets')
@@ -34,5 +34,5 @@ test('team setup: add/remove limits, mode toggle and persistence', async () => {
   const session = JSON.parse(localStorage.getItem('minutehost_session')!)
   expect(session.teams).toHaveLength(8)
   expect(session.teams[0].name).toBe('Rockets')
-  expect(JSON.parse(localStorage.getItem('minutehost_settings')!).turnMode).toBe('simultaneous')
+  expect(JSON.parse(localStorage.getItem('minutehost_settings')!).turnMode).toBe('turns')
 })
