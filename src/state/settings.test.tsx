@@ -13,7 +13,13 @@ describe('validateSettings', () => {
   it('falls back to defaults for garbage', () => {
     expect(validateSettings(null)).toEqual(DEFAULT_SETTINGS)
     expect(
-      validateSettings({ theme: 'nope', volume: 7, soundOn: 'yes', turnMode: 'x', voiceURI: 3 }),
+      validateSettings({
+        theme: 'nope',
+        voiceVolume: 7,
+        soundOn: 'yes',
+        turnMode: 'x',
+        voiceURI: 3,
+      }),
     ).toEqual(DEFAULT_SETTINGS)
   })
 
@@ -24,8 +30,8 @@ describe('validateSettings', () => {
   })
 
   it('keeps valid values', () => {
-    const s = validateSettings({ theme: 'arcade', volume: 0.3, turnMode: 'simultaneous' })
-    expect(s).toMatchObject({ theme: 'arcade', volume: 0.3, turnMode: 'simultaneous' })
+    const s = validateSettings({ theme: 'arcade', voiceVolume: 0.3, turnMode: 'simultaneous' })
+    expect(s).toMatchObject({ theme: 'arcade', voiceVolume: 0.3, turnMode: 'simultaneous' })
   })
 })
 
@@ -42,9 +48,12 @@ describe('SettingsProvider', () => {
   })
 
   it('loads and validates stored data', () => {
-    localStorage.setItem('minutehost_settings', JSON.stringify({ theme: 'arcade', volume: 99 }))
+    localStorage.setItem(
+      'minutehost_settings',
+      JSON.stringify({ theme: 'arcade', voiceVolume: 99 }),
+    )
     const { result } = renderHook(() => useSettings(), { wrapper })
     expect(result.current.settings.theme).toBe('arcade')
-    expect(result.current.settings.volume).toBe(DEFAULT_SETTINGS.volume)
+    expect(result.current.settings.voiceVolume).toBe(DEFAULT_SETTINGS.voiceVolume)
   })
 })

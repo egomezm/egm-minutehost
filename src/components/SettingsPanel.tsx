@@ -17,6 +17,26 @@ function Toggle(props: { label: string; checked: boolean; onChange: (v: boolean)
   )
 }
 
+function Slider(props: { label: string; value: number; onChange: (v: number) => void }) {
+  return (
+    <label className="flex items-center justify-between gap-6 text-2xl">
+      {props.label}
+      <span className="flex w-1/2 items-center gap-3">
+        <input
+          type="range"
+          min={0}
+          max={1}
+          step={0.05}
+          className="w-full accent-[var(--color-accent)]"
+          value={props.value}
+          onChange={(e) => props.onChange(Number(e.target.value))}
+        />
+        <span className="w-16 text-right tabular-nums">{Math.round(props.value * 100)}%</span>
+      </span>
+    </label>
+  )
+}
+
 export function SettingsPanel({ onClose }: { onClose: () => void }) {
   const { settings, update } = useSettings()
   const { say, speechSupported } = useHost()
@@ -118,18 +138,21 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
             ))}
           </div>
         </fieldset>
-        <label className="flex items-center justify-between gap-6 text-2xl">
-          Volume
-          <input
-            type="range"
-            min={0}
-            max={1}
-            step={0.05}
-            className="w-1/2 accent-[var(--color-accent)]"
-            value={settings.volume}
-            onChange={(e) => update({ volume: Number(e.target.value) })}
-          />
-        </label>
+        <Slider
+          label="Host voice volume"
+          value={settings.voiceVolume}
+          onChange={(v) => update({ voiceVolume: v })}
+        />
+        <Slider
+          label="Background music volume"
+          value={settings.musicVolume}
+          onChange={(v) => update({ musicVolume: v })}
+        />
+        <Slider
+          label="Ticker volume"
+          value={settings.tickVolume}
+          onChange={(v) => update({ tickVolume: v })}
+        />
         <div className="flex justify-between pt-2">
           <button className="btn" onClick={() => say('Welcome to Minute to Win It!')}>
             Test host voice

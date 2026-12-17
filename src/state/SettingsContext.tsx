@@ -16,7 +16,10 @@ export interface Settings {
   tickOn: boolean
   musicOn: boolean
   voiceURI: string | null
-  volume: number
+  /** Host voice level, 0-1. */
+  voiceVolume: number
+  musicVolume: number
+  tickVolume: number
   turnMode: TurnMode
   callouts: number[]
 }
@@ -28,7 +31,9 @@ export const DEFAULT_SETTINGS: Settings = {
   tickOn: false,
   musicOn: false,
   voiceURI: null,
-  volume: 0.8,
+  voiceVolume: 1,
+  musicVolume: 0.25,
+  tickVolume: 0.5,
   turnMode: 'turns',
   callouts: DEFAULT_CALLOUTS,
 }
@@ -38,6 +43,8 @@ export function validateSettings(value: unknown): Settings {
   const v = (typeof value === 'object' && value !== null ? value : {}) as Record<string, unknown>
   const d = DEFAULT_SETTINGS
   const bool = (x: unknown, fallback: boolean) => (typeof x === 'boolean' ? x : fallback)
+  const level = (x: unknown, fallback: number) =>
+    typeof x === 'number' && x >= 0 && x <= 1 ? x : fallback
   return {
     theme: isThemeId(v.theme) ? v.theme : d.theme,
     soundOn: bool(v.soundOn, d.soundOn),
@@ -45,7 +52,9 @@ export function validateSettings(value: unknown): Settings {
     tickOn: bool(v.tickOn, d.tickOn),
     musicOn: bool(v.musicOn, d.musicOn),
     voiceURI: typeof v.voiceURI === 'string' ? v.voiceURI : null,
-    volume: typeof v.volume === 'number' && v.volume >= 0 && v.volume <= 1 ? v.volume : d.volume,
+    voiceVolume: level(v.voiceVolume, d.voiceVolume),
+    musicVolume: level(v.musicVolume, d.musicVolume),
+    tickVolume: level(v.tickVolume, d.tickVolume),
     turnMode: v.turnMode === 'simultaneous' ? 'simultaneous' : 'turns',
     callouts: Array.isArray(v.callouts)
       ? CALLOUT_OPTIONS.filter((n) => (v.callouts as unknown[]).includes(n))

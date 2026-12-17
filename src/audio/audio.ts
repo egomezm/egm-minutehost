@@ -5,7 +5,8 @@ type AudioContextCtor = typeof AudioContext
 
 let ctx: AudioContext | null = null
 let enabled = true
-let volume = 0.8
+let volume = 1
+let tickVolume = 1
 
 export function getAudioContext(): AudioContext | null {
   return getContext()
@@ -21,9 +22,14 @@ function getContext(): AudioContext | null {
   return ctx
 }
 
-export function configureAudio(options: { enabled: boolean; volume: number }): void {
+export function configureAudio(options: {
+  enabled: boolean
+  volume: number
+  tickVolume?: number
+}): void {
   enabled = options.enabled
   volume = options.volume
+  tickVolume = options.tickVolume ?? 1
 }
 
 /** Must be called from a user gesture to satisfy browser autoplay rules. */
@@ -33,7 +39,8 @@ export function unlockAudio(): void {
 }
 
 export function playSound(name: SoundName): void {
-  if (!enabled || volume <= 0) return
+  const level = name === 'tick' ? tickVolume : volume
+  if (!enabled || level <= 0) return
   const c = getContext()
   if (!c) return
   if (c.state === 'suspended') void c.resume()
@@ -46,7 +53,7 @@ export function playSound(name: SoundName): void {
     osc.type = note.type
     osc.frequency.setValueAtTime(note.freq, start)
     if (note.freqEnd) osc.frequency.linearRampToValueAtTime(note.freqEnd, end)
-    const peak = note.gain * volume
+    const peak = note.gain * level
     amp.gain.setValueAtTime(0.0001, start)
     amp.gain.exponentialRampToValueAtTime(peak, start + 0.01)
     amp.gain.exponentialRampToValueAtTime(0.0001, end)

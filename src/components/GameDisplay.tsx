@@ -50,7 +50,7 @@ export function GameDisplay({ game, onStartTimer, onChange }: Props) {
               onClick={readMaterials}
               aria-label="Read materials aloud"
             >
-              🔊 Read
+              🎙️ Read
             </button>
           </div>
           {game.materials.length === 0 ? (
@@ -71,7 +71,7 @@ export function GameDisplay({ game, onStartTimer, onChange }: Props) {
               onClick={readInstructions}
               aria-label="Read instructions aloud"
             >
-              🔊 Read
+              🎙️ Read
             </button>
           </div>
           <ol className="list-inside list-decimal space-y-1" style={panelText}>

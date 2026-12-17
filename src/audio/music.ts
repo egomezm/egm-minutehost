@@ -1,12 +1,16 @@
 import { getAudioContext } from './audio'
 import { LOOP_SECONDS, buildLoop } from './musicPattern'
-import type { MusicEvent } from './musicPattern'
+import type { MusicEvent, MusicTrack } from './musicPattern'
 
-const MUSIC_LEVEL = 0.35
+const MUSIC_LEVEL = 0.8
 // Loops are queued this far ahead on the audio clock so timer throttling can't cause gaps.
 const LOOKAHEAD = 20
 
-const loop = buildLoop()
+const loops: Record<MusicTrack, MusicEvent[]> = {
+  upbeat: buildLoop('upbeat'),
+  tension: buildLoop('tension'),
+}
+let track: MusicTrack = 'upbeat'
 let master: GainNode | null = null
 let timer: number | null = null
 let nextStart = 0
@@ -88,18 +92,22 @@ function fill() {
   const c = getAudioContext()
   if (!c || !master) return
   while (nextStart < c.currentTime + LOOKAHEAD) {
-    for (const e of loop) playEvent(c, master, e, nextStart)
+    for (const e of loops[track]) playEvent(c, master, e, nextStart)
     nextStart += LOOP_SECONDS
   }
 }
 
-export function startMusic(volume: number): void {
+export function startMusic(volume: number, next: MusicTrack = 'upbeat'): void {
   if (timer !== null) {
-    setMusicVolume(volume)
-    return
+    if (next === track) {
+      setMusicVolume(volume)
+      return
+    }
+    stopMusic()
   }
   const c = getAudioContext()
   if (!c) return
+  track = next
   master = c.createGain()
   master.gain.value = volume * MUSIC_LEVEL
   master.connect(c.destination)

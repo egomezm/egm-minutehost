@@ -33,7 +33,7 @@ export function TimerView(props: Props) {
       className="fixed inset-0 z-30 flex flex-col items-center justify-between bg-bg px-8 py-6"
       data-testid="timer-view"
     >
-      <div className="text-center">
+      <div className="px-44 text-center">
         <p className="font-display text-5xl font-black text-accent">{props.gameTitle}</p>
         {props.teamLabel && <p className="text-3xl text-muted">{props.teamLabel}</p>}
       </div>

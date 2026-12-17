@@ -77,7 +77,7 @@ export function Layout() {
 
   return (
     <div className="flex h-dvh flex-col">
-      <header className="flex items-center justify-between gap-4 border-b-2 border-border px-6 py-2">
+      <header className="flex items-center justify-between gap-4 border-b-2 border-border py-2 pr-[11.5rem] pl-6">
         <span className="font-display text-xl font-black whitespace-nowrap text-accent">
           Minute to Win It – Host
         </span>
@@ -99,32 +99,34 @@ export function Layout() {
         </nav>
         <div className="ml-auto flex items-center gap-2">
           <ThemeSwitcher />
-          <button
-            className="btn btn-sm btn-icon"
-            onClick={toggleMute}
-            aria-label={settings.soundOn ? 'Mute sound' : 'Unmute sound'}
-            title={settings.soundOn ? 'Mute (M)' : 'Unmute (M)'}
-          >
-            {settings.soundOn ? <SpeakerIcon /> : <MuteIcon />}
-          </button>
-          <button
-            className="btn btn-sm btn-icon"
-            onClick={toggleFullscreen}
-            aria-label={isFullscreen ? 'Exit full screen' : 'Enter full screen'}
-            title={isFullscreen ? 'Exit full screen (F)' : 'Full screen (F)'}
-          >
-            {isFullscreen ? <ExitFullscreenIcon /> : <EnterFullscreenIcon />}
-          </button>
-          <button
-            className="btn btn-sm btn-icon"
-            onClick={() => setSettingsOpen(true)}
-            aria-label="Settings"
-            title="Settings"
-          >
-            <GearIcon />
-          </button>
         </div>
       </header>
+      <div className="fixed top-2 right-4 z-40 flex items-center gap-2">
+        <button
+          className="btn btn-sm btn-icon"
+          onClick={toggleMute}
+          aria-label={settings.soundOn ? 'Mute sound' : 'Unmute sound'}
+          title={settings.soundOn ? 'Mute (M)' : 'Unmute (M)'}
+        >
+          {settings.soundOn ? <SpeakerIcon /> : <MuteIcon />}
+        </button>
+        <button
+          className="btn btn-sm btn-icon"
+          onClick={toggleFullscreen}
+          aria-label={isFullscreen ? 'Exit full screen' : 'Enter full screen'}
+          title={isFullscreen ? 'Exit full screen (F)' : 'Full screen (F)'}
+        >
+          {isFullscreen ? <ExitFullscreenIcon /> : <EnterFullscreenIcon />}
+        </button>
+        <button
+          className="btn btn-sm btn-icon"
+          onClick={() => setSettingsOpen(true)}
+          aria-label="Settings"
+          title="Settings"
+        >
+          <GearIcon />
+        </button>
+      </div>
       <main className="flex min-h-0 flex-1 flex-col overflow-y-auto px-8 py-4">
         <Outlet />
       </main>

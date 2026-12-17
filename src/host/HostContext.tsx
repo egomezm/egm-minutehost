@@ -12,6 +12,8 @@ interface HostContextValue {
   line: string
   say: (text: string) => void
   clearLine: () => void
+  /** Switches the background music to the tense countdown track. */
+  setTension: (on: boolean) => void
   play: (name: SoundName) => void
   speechSupported: boolean
 }
@@ -21,18 +23,20 @@ const HostContext = createContext<HostContextValue | null>(null)
 export function HostProvider({ children }: { children: ReactNode }) {
   const { settings } = useSettings()
   const [line, setLine] = useState('')
+  const [tension, setTension] = useState(false)
   const location = useLocation()
   const firstRoute = useRef(true)
 
   useEffect(() => {
-    configureAudio({ enabled: settings.soundOn, volume: settings.volume })
+    configureAudio({ enabled: settings.soundOn, volume: 1, tickVolume: settings.tickVolume })
     if (!settings.soundOn || !settings.speechOn) cancelSpeech()
-  }, [settings.soundOn, settings.volume, settings.speechOn])
+  }, [settings.soundOn, settings.tickVolume, settings.speechOn])
 
   useEffect(() => {
-    if (settings.soundOn && settings.musicOn) startMusic(settings.volume)
-    else stopMusic()
-  }, [settings.soundOn, settings.musicOn, settings.volume])
+    if (settings.soundOn && settings.musicOn) {
+      startMusic(settings.musicVolume, tension ? 'tension' : 'upbeat')
+    } else stopMusic()
+  }, [settings.soundOn, settings.musicOn, settings.musicVolume, tension])
 
   useEffect(() => {
     if (firstRoute.current) {
@@ -61,10 +65,10 @@ export function HostProvider({ children }: { children: ReactNode }) {
     (text: string) => {
       setLine(text)
       if (settings.soundOn && settings.speechOn) {
-        speak(text, { voiceURI: settings.voiceURI, volume: settings.volume })
+        speak(text, { voiceURI: settings.voiceURI, volume: settings.voiceVolume })
       }
     },
-    [settings.soundOn, settings.speechOn, settings.voiceURI, settings.volume],
+    [settings.soundOn, settings.speechOn, settings.voiceURI, settings.voiceVolume],
   )
 
   const value = useMemo<HostContextValue>(
@@ -72,6 +76,7 @@ export function HostProvider({ children }: { children: ReactNode }) {
       line,
       say,
       clearLine: () => setLine(''),
+      setTension,
       play: playSound,
       speechSupported: isSpeechSupported(),
     }),

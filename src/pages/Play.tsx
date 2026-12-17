@@ -21,7 +21,7 @@ import { useSettings } from '../state/SettingsContext'
 function PlayArea({ games }: { games: Game[] }) {
   const { session, dispatch } = useSession()
   const { settings } = useSettings()
-  const { say, play } = useHost()
+  const { say, play, setTension } = useHost()
   const [params, setParams] = useSearchParams()
   const [confirmNew, setConfirmNew] = useState(false)
   const [stage, setStage] = useState<'play' | 'score' | 'board'>('play')
@@ -54,6 +54,13 @@ function PlayArea({ games }: { games: Game[] }) {
       say("Time's up!")
     },
   })
+
+  const timerActive =
+    countdown.phase === 'intro' || countdown.phase === 'running' || countdown.phase === 'paused'
+  useEffect(() => {
+    setTension(timerActive)
+    return () => setTension(false)
+  }, [timerActive, setTension])
 
   const lastTickSlot = useRef<number | null>(null)
   useEffect(() => {
