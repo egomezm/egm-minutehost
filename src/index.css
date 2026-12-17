@@ -82,6 +82,23 @@ body {
   border-color: var(--color-accent);
   color: var(--color-on-accent);
 }
+.btn-pass,
+.btn-fail {
+  --tone: var(--color-success);
+  border-color: var(--tone);
+  color: var(--tone);
+}
+.btn-fail {
+  --tone: var(--color-danger);
+}
+.btn-pass:hover:not(:disabled),
+.btn-fail:hover:not(:disabled),
+.btn-pass[aria-pressed='true'],
+.btn-fail[aria-pressed='true'] {
+  background: var(--tone);
+  border-color: var(--tone);
+  color: #04130b;
+}
 .btn-big {
   padding: 0.6rem 2.5rem;
   font-size: 2.25rem;
