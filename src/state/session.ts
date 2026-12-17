@@ -51,6 +51,7 @@ export type Action =
   | { type: 'startGame' }
   | { type: 'selectGame'; id: string | null }
   | { type: 'setResult'; teamId: string; result: Result }
+  | { type: 'nextTurn' }
   | { type: 'nextRound' }
   | { type: 'finish' }
   | { type: 'newGame' }
@@ -128,11 +129,13 @@ export function sessionReducer(state: Session, action: Action): Session {
         history: upsertHistory(state, action.teamId, action.result),
       }
     }
+    case 'nextTurn':
+      return { ...state, turnIndex: Math.min(state.turnIndex + 1, state.teams.length - 1) }
     case 'nextRound':
       return {
         ...state,
         round: state.round + 1,
-        turnIndex: (state.turnIndex + 1) % state.teams.length,
+        turnIndex: 0,
         playedGameIds: state.currentGameId
           ? [...new Set([...state.playedGameIds, state.currentGameId])]
           : state.playedGameIds,

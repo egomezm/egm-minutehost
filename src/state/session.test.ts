@@ -55,7 +55,7 @@ describe('scoring', () => {
     ])
   })
 
-  it('nextRound advances the turn, records the game and clears results', () => {
+  it('nextRound resets the turn, records the game and clears results', () => {
     const s0 = run(createSession(), { type: 'startGame' }, { type: 'selectGame', id: '7' })
     const s = run(
       s0,
@@ -64,12 +64,15 @@ describe('scoring', () => {
     )
     expect(s).toMatchObject({
       round: 2,
-      turnIndex: 1,
+      turnIndex: 0,
       playedGameIds: ['7'],
       currentGameId: null,
       results: {},
     })
-    expect(run(s, { type: 'nextRound' }).turnIndex).toBe(0)
+    const t = run(s0, { type: 'nextTurn' })
+    expect(t.turnIndex).toBe(1)
+    expect(run(t, { type: 'nextTurn' }).turnIndex).toBe(1)
+    expect(run(t, { type: 'nextRound' }).turnIndex).toBe(0)
   })
 
   it('finds tied winners', () => {

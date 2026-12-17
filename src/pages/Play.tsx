@@ -36,6 +36,7 @@ function PlayArea({ games }: { games: Game[] }) {
   const teamLabel = settings.turnMode === 'turns' ? `${team.name}'s turn` : 'All teams play'
 
   const scoredTeams = settings.turnMode === 'turns' ? [team] : session.teams
+  const lastTurn = settings.turnMode !== 'turns' || session.turnIndex >= session.teams.length - 1
 
   const countdown = useCountdown({
     onIntro: (n) => {
@@ -119,6 +120,20 @@ function PlayArea({ games }: { games: Game[] }) {
     setStage('score')
   }
 
+  const restartTimer = () => {
+    countdown.reset()
+    countdown.start()
+  }
+
+  const finishScoring = () => {
+    if (lastTurn) {
+      setStage('board')
+    } else {
+      dispatch({ type: 'nextTurn' })
+      setStage('play')
+    }
+  }
+
   const nextRound = () => {
     dispatch({ type: 'nextRound' })
     setStage('play')
@@ -138,7 +153,11 @@ function PlayArea({ games }: { games: Game[] }) {
   }
 
   useHotkeys(
-    { ' ': onSpace, r: () => countdown.reset(), n: stage === 'board' ? nextRound : pickRandom },
+    {
+      ' ': onSpace,
+      r: () => timerActive && restartTimer(),
+      n: stage === 'board' ? nextRound : timerActive ? () => {} : pickRandom,
+    },
     session.phase === 'playing' && !confirmNew && stage !== 'score',
   )
 
@@ -174,7 +193,8 @@ function PlayArea({ games }: { games: Game[] }) {
             dispatch({ type: 'setResult', teamId, result })
             play(result === 'pass' ? 'pass' : 'fail')
           }}
-          onDone={() => setStage('board')}
+          onDone={finishScoring}
+          doneLabel={lastTurn ? undefined : `Next: ${session.teams[session.turnIndex + 1].name}`}
         />
       ) : stage === 'board' ? (
         <Leaderboard
@@ -212,13 +232,9 @@ function PlayArea({ games }: { games: Game[] }) {
           gameTitle={current.title}
           teamLabel={teamLabel}
           onTogglePause={toggleTimer}
-          onReset={countdown.reset}
-          onNext={pickRandom}
-          finishedActions={
-            <button className="btn btn-primary btn-big" onClick={openScoring}>
-              Score round
-            </button>
-          }
+          onRestart={restartTimer}
+          onScore={openScoring}
+          scoreLabel={settings.turnMode === 'turns' ? `Score ${team.name}` : 'Score round'}
         />
       )}
 

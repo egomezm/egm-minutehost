@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react'
+import type { CSSProperties } from 'react'
 import type { CountdownPhase } from '../hooks/useCountdown'
 import { useHost } from '../host/HostContext'
 
@@ -10,10 +10,9 @@ interface Props {
   gameTitle: string
   teamLabel: string
   onTogglePause: () => void
-  onReset: () => void
-  onNext: () => void
-  /** Extra actions shown after time is up (e.g. scoring). */
-  finishedActions?: ReactNode
+  onRestart: () => void
+  onScore: () => void
+  scoreLabel: string
 }
 
 const RADIUS = 46
@@ -109,18 +108,21 @@ export function TimerView(props: Props) {
           {line && `🎙️ ${line}`}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4">
-          {finished ? (
-            props.finishedActions
-          ) : (
+          {!finished && (
             <button className="btn" onClick={props.onTogglePause} disabled={phase === 'intro'}>
               {phase === 'paused' ? '▶ Resume (Space)' : '⏸ Pause (Space)'}
             </button>
           )}
-          <button className="btn" onClick={props.onReset}>
-            ↺ Reset (R)
-          </button>
-          <button className="btn" onClick={props.onNext}>
-            Next Game (N) ⏭
+          {!finished && (
+            <button className="btn" onClick={props.onRestart}>
+              ↺ Restart (R)
+            </button>
+          )}
+          <button
+            className={finished ? 'btn btn-primary btn-big' : 'btn btn-primary'}
+            onClick={props.onScore}
+          >
+            {props.scoreLabel}
           </button>
         </div>
       </div>

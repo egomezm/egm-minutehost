@@ -33,7 +33,7 @@ test('category filter limits the list', async () => {
   expect(await screen.findByText(`${solo} games`)).toBeInTheDocument()
 })
 
-test('Space picks a random game, Space again starts the 3-2-1 intro, R resets', async () => {
+test('Space picks a random game, Space again starts the 3-2-1 intro, R restarts the timer', async () => {
   const user = userEvent.setup()
   renderPlay()
   await screen.findByRole('heading', { name: /pick the next challenge/i })
@@ -43,7 +43,9 @@ test('Space picks a random game, Space again starts the 3-2-1 intro, R resets', 
   await user.keyboard(' ')
   expect(screen.getByTestId('timer-view')).toHaveTextContent('3')
   await user.keyboard('r')
-  expect(screen.queryByTestId('timer-view')).not.toBeInTheDocument()
+  expect(screen.getByTestId('timer-view')).toHaveTextContent('3')
+  expect(screen.queryByRole('button', { name: /reset|next game/i })).not.toBeInTheDocument()
+  expect(screen.getByRole('button', { name: /^Score / })).toBeInTheDocument()
 })
 
 test('New game asks for confirmation before clearing', async () => {

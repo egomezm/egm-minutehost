@@ -6,9 +6,17 @@ interface Props {
   gameTitle: string
   onResult: (teamId: string, result: Result) => void
   onDone: () => void
+  doneLabel?: string
 }
 
-export function ScoreEntry({ teams, results, gameTitle, onResult, onDone }: Props) {
+export function ScoreEntry({
+  teams,
+  results,
+  gameTitle,
+  onResult,
+  onDone,
+  doneLabel = 'Show leaderboard',
+}: Props) {
   const allMarked = teams.every((t) => results[t.id])
   return (
     <section aria-labelledby="score-title" className="mx-auto w-full max-w-5xl space-y-6">
@@ -44,7 +52,7 @@ export function ScoreEntry({ teams, results, gameTitle, onResult, onDone }: Prop
       </ul>
       <div className="flex justify-center">
         <button className="btn btn-primary btn-big" disabled={!allMarked} onClick={onDone}>
-          Show leaderboard
+          {doneLabel}
         </button>
       </div>
     </section>
