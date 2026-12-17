@@ -37,6 +37,24 @@ describe('scoring', () => {
     expect(run(pass, { type: 'setResult', teamId: id, result: 'fail' }).teams[0].score).toBe(0)
   })
 
+  it('keeps a per-round history of games and results, updating on re-score', () => {
+    const s0 = run(createSession(), { type: 'startGame' }, { type: 'selectGame', id: '7' })
+    const [a, b] = s0.teams
+    const s = run(
+      s0,
+      { type: 'setResult', teamId: a.id, result: 'fail' },
+      { type: 'setResult', teamId: a.id, result: 'pass' },
+      { type: 'setResult', teamId: b.id, result: 'fail' },
+      { type: 'nextRound' },
+      { type: 'selectGame', id: '9' },
+      { type: 'setResult', teamId: b.id, result: 'pass' },
+    )
+    expect(s.history).toEqual([
+      { round: 1, gameId: '7', results: { [a.id]: 'pass', [b.id]: 'fail' } },
+      { round: 2, gameId: '9', results: { [b.id]: 'pass' } },
+    ])
+  })
+
   it('nextRound advances the turn, records the game and clears results', () => {
     const s0 = run(createSession(), { type: 'startGame' }, { type: 'selectGame', id: '7' })
     const s = run(

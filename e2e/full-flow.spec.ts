@@ -17,7 +17,7 @@ test('host a full party round from the keyboard-friendly UI', async ({ page }) =
   await page.clock.install()
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1, name: 'Minute to Win It' })).toBeVisible()
-  await expect(page.getByRole('contentinfo')).toContainText('v0.1.0')
+  await expect(page.getByRole('contentinfo')).toContainText('v0.2.0')
 
   // Browse pages
   await page.getByRole('navigation').getByRole('link', { name: 'Materials' }).click()
@@ -67,7 +67,9 @@ test('host a full party round from the keyboard-friendly UI', async ({ page }) =
     .click()
   await page.getByRole('button', { name: 'Show leaderboard' }).click()
   await expect(page.getByRole('heading', { name: /leaderboard/i })).toBeVisible()
-  await expect(page.getByRole('listitem').filter({ hasText: 'Rockets' })).toContainText('1')
+  const column = page.getByRole('article', { name: 'Rockets' })
+  await expect(column).toContainText('R1')
+  await expect(column).toContainText('+1')
   await page.getByRole('button', { name: /finish game/i }).click()
   await expect(page.getByRole('heading', { name: /Rockets/ })).toBeVisible()
   await expect(page.locator('canvas')).toBeVisible()

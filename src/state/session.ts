@@ -23,6 +23,13 @@ export interface Team {
   color: string
 }
 
+/** Points awarded per team for one game in one round. */
+export interface RoundEntry {
+  round: number
+  gameId: string
+  results: Record<string, Result>
+}
+
 export interface Session {
   phase: Phase
   teams: Team[]
@@ -34,6 +41,7 @@ export interface Session {
   turnIndex: number
   /** Results recorded for the current round, by team id. */
   results: Record<string, Result>
+  history: RoundEntry[]
 }
 
 export type Action =
@@ -66,7 +74,20 @@ export function createSession(): Session {
     round: 1,
     turnIndex: 0,
     results: {},
+    history: [],
   }
+}
+
+function upsertHistory(state: Session, teamId: string, result: Result): RoundEntry[] {
+  const gameId = state.currentGameId
+  if (!gameId) return state.history
+  const index = state.history.findIndex((h) => h.round === state.round && h.gameId === gameId)
+  if (index === -1) {
+    return [...state.history, { round: state.round, gameId, results: { [teamId]: result } }]
+  }
+  return state.history.map((h, i) =>
+    i === index ? { ...h, results: { ...h.results, [teamId]: result } } : h,
+  )
 }
 
 export function sessionReducer(state: Session, action: Action): Session {
@@ -104,6 +125,7 @@ export function sessionReducer(state: Session, action: Action): Session {
           t.id === action.teamId ? { ...t, score: t.score + delta } : t,
         ),
         results: { ...state.results, [action.teamId]: action.result },
+        history: upsertHistory(state, action.teamId, action.result),
       }
     }
     case 'nextRound':
@@ -180,5 +202,22 @@ export function validateSession(value: unknown): Session | null {
     round: v.round,
     turnIndex: v.turnIndex,
     results,
+    history: validateHistory(v.history, teams),
   }
+}
+
+function validateHistory(value: unknown, teams: Team[]): RoundEntry[] {
+  if (!Array.isArray(value)) return []
+  const entries: RoundEntry[] = []
+  for (const raw of value) {
+    const h = raw as Record<string, unknown> | null
+    if (!h || typeof h.gameId !== 'string' || typeof h.round !== 'number') continue
+    if (typeof h.results !== 'object' || h.results === null) continue
+    const results: Record<string, Result> = {}
+    for (const [id, r] of Object.entries(h.results)) {
+      if (teams.some((t) => t.id === id) && (r === 'pass' || r === 'fail')) results[id] = r
+    }
+    entries.push({ round: h.round, gameId: h.gameId, results })
+  }
+  return entries
 }

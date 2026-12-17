@@ -3,6 +3,7 @@
 ## 0.2.0
 
 - Optional background music: a seamless 10s up-tempo loop, switching to a suspense/tension loop while the countdown runs.
+- Leaderboard shows teams side by side with every round, its game and points, and each team's total in the top right.
 - Pulsing glow on the countdown ring, one beat per second.
 - Separate volume sliders for host voice (100%), background music (25%) and ticker (50%).
 - Sound, full-screen and settings buttons stay fixed at the top right on every screen, including the timer.

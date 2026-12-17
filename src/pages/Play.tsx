@@ -179,6 +179,8 @@ function PlayArea({ games }: { games: Game[] }) {
       ) : stage === 'board' ? (
         <Leaderboard
           teams={session.teams}
+          history={session.history}
+          titleOf={(id) => games.find((g) => g.id === id)?.title ?? id}
           round={session.round}
           onNext={nextRound}
           onFinish={() => dispatch({ type: 'finish' })}
