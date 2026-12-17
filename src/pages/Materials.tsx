@@ -8,7 +8,12 @@ import type { Game } from '../data/types'
 function MaterialGrid({ games }: { games: Game[] }) {
   const index = useMaterialIndex(games)
   const [query, setQuery] = useState('')
-  const results = searchMaterials(index, query)
+  const [sort, setSort] = useState<'alpha' | 'used'>('alpha')
+  const results = [...searchMaterials(index, query)].sort((a, b) =>
+    sort === 'used'
+      ? b.games.length - a.games.length || a.name.localeCompare(b.name)
+      : a.name.localeCompare(b.name),
+  )
 
   return (
     <>
@@ -22,6 +27,17 @@ function MaterialGrid({ games }: { games: Game[] }) {
             placeholder="cups, balloons, cookie…"
             className="min-w-0 flex-1 rounded-xl border-2 border-border bg-surface px-4 py-2 text-2xl"
           />
+        </label>
+        <label className="flex items-center gap-4 text-2xl font-bold">
+          Sort
+          <select
+            value={sort}
+            onChange={(e) => setSort(e.target.value === 'used' ? 'used' : 'alpha')}
+            className="rounded-xl border-2 border-border bg-surface px-4 py-2 text-2xl"
+          >
+            <option value="alpha">Alphabetical (A–Z)</option>
+            <option value="used">Most used in games</option>
+          </select>
         </label>
         <p className="text-2xl text-muted" aria-live="polite">
           {results.length} of {index.length} materials
