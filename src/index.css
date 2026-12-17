@@ -91,8 +91,10 @@ body {
 .btn-fail {
   --tone: var(--color-danger);
 }
-.btn-pass:hover:not(:disabled),
-.btn-fail:hover:not(:disabled),
+.btn-pass,
+.btn-fail {
+  border-width: 0.25rem;
+}
 .btn-pass[aria-pressed='true'],
 .btn-fail[aria-pressed='true'] {
   background: var(--tone);

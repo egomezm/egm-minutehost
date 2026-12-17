@@ -58,3 +58,20 @@ test('New game asks for confirmation before clearing', async () => {
   await user.click(screen.getByRole('button', { name: /yes, start over/i }))
   expect(screen.getByRole('heading', { name: /team setup/i })).toBeInTheDocument()
 })
+
+test('game picker can be sorted alphabetically and by difficulty', async () => {
+  const user = userEvent.setup()
+  renderPlay()
+  await screen.findByRole('heading', { name: /pick the next challenge/i })
+  const titles = () =>
+    screen
+      .getAllByRole('listitem')
+      .map((li) => li.querySelector('span')?.textContent ?? '')
+      .filter(Boolean)
+  await user.selectOptions(screen.getByLabelText('Sort'), 'alpha-asc')
+  const asc = titles()
+  expect(asc).toEqual([...asc].sort((a, b) => a.localeCompare(b)))
+  await user.selectOptions(screen.getByLabelText('Sort'), 'diff-desc')
+  const firstHard = screen.getAllByRole('listitem')[0]
+  expect(firstHard).toHaveTextContent(/Hard/)
+})
