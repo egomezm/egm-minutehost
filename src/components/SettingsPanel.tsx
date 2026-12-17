@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useHost } from '../host/HostContext'
-import { CALLOUT_OPTIONS, useSettings } from '../state/SettingsContext'
+import { CALLOUT_OPTIONS, DEFAULT_SETTINGS, useSettings } from '../state/SettingsContext'
 import { getSpeechStatus, getVoices, subscribeSpeechStatus } from '../speech/speech'
 
 function Toggle(props: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
@@ -78,7 +78,7 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="settings-title"
-        className="w-full max-w-3xl space-y-5 rounded-3xl border-4 border-border bg-surface p-8"
+        className="max-h-[92vh] w-full max-w-3xl space-y-5 overflow-y-auto rounded-3xl border-4 border-border bg-surface p-8"
       >
         <h2 id="settings-title" className="font-display text-4xl font-black text-accent">
           Settings
@@ -139,30 +139,39 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
         )}
         <fieldset className="space-y-2">
           <legend className="text-2xl">Spoken countdown (seconds left)</legend>
-          <div className="flex flex-wrap gap-3">
-            {CALLOUT_OPTIONS.map((n) => (
-              <label key={n} className="flex items-center gap-2 text-xl">
-                <input
-                  type="checkbox"
-                  className="h-5 w-5 accent-[var(--color-accent)]"
-                  checked={settings.callouts.includes(n)}
-                  onChange={(e) =>
-                    update({
-                      callouts: CALLOUT_OPTIONS.filter((o) =>
-                        o === n ? e.target.checked : settings.callouts.includes(o),
-                      ),
-                    })
-                  }
-                />
-                {n}
-              </label>
-            ))}
-          </div>
+          {[CALLOUT_OPTIONS.filter((n) => n >= 15), CALLOUT_OPTIONS.filter((n) => n <= 10)].map(
+            (row) => (
+              <div key={row[0]} className="flex flex-wrap justify-between gap-x-3 gap-y-2">
+                {row.map((n) => (
+                  <label key={n} className="flex items-center gap-2 text-xl">
+                    <input
+                      type="checkbox"
+                      className="h-5 w-5 accent-[var(--color-accent)]"
+                      checked={settings.callouts.includes(n)}
+                      onChange={(e) =>
+                        update({
+                          callouts: CALLOUT_OPTIONS.filter((o) =>
+                            o === n ? e.target.checked : settings.callouts.includes(o),
+                          ),
+                        })
+                      }
+                    />
+                    {n}
+                  </label>
+                ))}
+              </div>
+            ),
+          )}
         </fieldset>
         <div className="flex justify-between pt-2">
-          <button className="btn" onClick={() => say('Welcome to Minute to Win It!')}>
-            Test host voice
-          </button>
+          <div className="flex gap-3">
+            <button className="btn" onClick={() => say('Welcome to Minute to Win It!')}>
+              Test host voice
+            </button>
+            <button className="btn" onClick={() => update(DEFAULT_SETTINGS)}>
+              Reset to defaults
+            </button>
+          </div>
           <button ref={closeRef} className="btn btn-primary" onClick={onClose}>
             Close
           </button>
