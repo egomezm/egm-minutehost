@@ -85,21 +85,17 @@ body {
 .btn-pass,
 .btn-fail {
   --tone: var(--color-success);
+  border-width: 0.3rem;
   border-color: var(--tone);
-  color: var(--tone);
+  background: #fff;
+  color: #000;
 }
 .btn-fail {
   --tone: var(--color-danger);
 }
-.btn-pass,
-.btn-fail {
-  border-width: 0.25rem;
-}
 .btn-pass[aria-pressed='true'],
 .btn-fail[aria-pressed='true'] {
   background: var(--tone);
-  border-color: var(--tone);
-  color: #04130b;
 }
 .btn-big {
   padding: 0.6rem 2.5rem;
@@ -154,6 +150,16 @@ html[data-theme='neon'] .btn {
   background: linear-gradient(180deg, #1a3fc4, #0a1d74);
   border-color: var(--color-border);
   box-shadow: 0 0 0.9rem rgb(111 211 255 / 0.35);
+}
+html[data-theme='neon'] .btn-pass,
+html[data-theme='neon'] .btn-fail {
+  background: #fff;
+  border-color: var(--tone);
+  box-shadow: none;
+}
+html[data-theme='neon'] .btn-pass[aria-pressed='true'],
+html[data-theme='neon'] .btn-fail[aria-pressed='true'] {
+  background: var(--tone);
 }
 html[data-theme='neon'] .btn-primary {
   background: linear-gradient(180deg, #ffc15a, #ff8a00);
